@@ -57,8 +57,9 @@ jobs:
 
       - name: Package archive
         run: |
-          cd packages/cli/dist/cli-${{ matrix.target }}
-          tar -czf "../../ocx-${{ matrix.target }}.tar.gz" bin package.json
+          cd packages/cli
+          tar -czf "dist/ocx-${{ matrix.target }}.tar.gz" -C "dist/cli-${{ matrix.target }}" bin package.json
+          ls -la "dist/ocx-${{ matrix.target }}.tar.gz"
 
       - name: Upload artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
