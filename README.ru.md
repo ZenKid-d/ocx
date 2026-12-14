@@ -28,6 +28,18 @@ curl -fsSL https://raw.githubusercontent.com/ZenKid-d/ocx/dev/install | bash
 
 Либо скачайте бинарник со страницы [Releases](https://github.com/ZenKid-d/ocx/releases).
 
+## Провайдеры
+
+Встроенные модели OpenCode доступны сразу. Xiaomi Mimo Token Plan подключается
+через интеграции:
+
+```sh
+ocx auth login xiaomi-token-plan-sgp   # Singapore; также -ams (Europe), -cn (China)
+```
+
+Ключ вводится в приглашении и хранится в собственной базе ocx
+(`~/.local/share/ocx`).
+
 ## Разработка
 
 Требуется [Bun](https://bun.sh) (версия из поля `packageManager` в `package.json`).

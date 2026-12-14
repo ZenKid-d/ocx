@@ -20,6 +20,18 @@
 - **Privacy:** telemetry is disabled; update checks point at this repository's GitHub Releases.
 - **Compatibility:** reads your existing OpenCode global configuration (`~/.config/opencode`, `~/.opencode`) while keeping its own data isolated in `~/.local/share/ocx` and friends.
 
+## Providers
+
+Built-in OpenCode models work out of the box. Xiaomi Mimo Token Plan connects
+through integrations:
+
+```sh
+ocx auth login xiaomi-token-plan-sgp   # Singapore; also -ams (Europe), -cn (China)
+```
+
+The key is entered at the prompt and stored in ocx's own database
+(`~/.local/share/ocx`).
+
 ## Installation
 
 ```sh
