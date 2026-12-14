@@ -15,6 +15,7 @@ import {
 } from "solid-js"
 import { Keymap } from "../context/keymap"
 import { ThemeContextProvider, useTheme } from "../context/theme"
+import { useAppear } from "../component/appear"
 import { BoxRenderable, InputRenderable, MouseButton, Renderable, RGBA, TextAttributes } from "@opentui/core"
 import { createStore } from "solid-js/store"
 import { useToast } from "./toast"
@@ -72,6 +73,7 @@ export function Dialog(
     queueMicrotask(measure)
   })
 
+  const backdrop = useAppear(130)
   let dismiss = false
   return (
     <ThemeContextProvider context="dialog">
@@ -95,7 +97,7 @@ export function Dialog(
         paddingTop={topGap()}
         left={0}
         top={0}
-        backgroundColor={RGBA.fromInts(0, 0, 0, 150)}
+        backgroundColor={RGBA.fromInts(0, 0, 0, Math.round(150 * backdrop()))}
       >
         <box
           ref={(value: BoxRenderable) => {

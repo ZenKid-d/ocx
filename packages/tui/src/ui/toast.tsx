@@ -4,8 +4,10 @@ import { useTheme } from "../context/theme"
 import { useRenderer } from "@opentui/solid"
 import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { SplitBorder } from "./border"
-import { TextAttributes } from "@opentui/core"
+import { RGBA, TextAttributes } from "@opentui/core"
 import { errorMessage } from "../util/error"
+import { useAppear } from "../component/appear"
+import { tint } from "../theme/color"
 export type ToastOptions = {
   title?: string
   message: string
@@ -28,6 +30,11 @@ function ToastSurface(props: {
   const dimensions = useTerminalDimensions()
   const renderer = useRenderer()
   const [hovered, setHovered] = createSignal(false)
+  const appear = useAppear(160)
+  const fade = (target: RGBA) => {
+    const value = appear()
+    return value >= 1 ? target : tint(theme.background.base, target, value)
+  }
   const hover = (value: boolean) => {
     setHovered(value)
     props.onHover?.(value)
@@ -54,7 +61,7 @@ function ToastSurface(props: {
       maxWidth={Math.min(60, dimensions().width - 6)}
       justifyContent="center"
       alignItems="flex-start"
-      borderColor={theme.text.feedback[props.toast.variant].base}
+      borderColor={fade(theme.text.feedback[props.toast.variant].base)}
       border={["left", "right"]}
       customBorderChars={SplitBorder.customBorderChars}
       renderAfter={function () {
@@ -78,13 +85,13 @@ function ToastSurface(props: {
         paddingRight={2}
         paddingTop={1}
         paddingBottom={1}
-        backgroundColor={theme.background.raised.high}
+        backgroundColor={fade(theme.background.raised.high)}
       >
         <Show
           when={props.toast.title}
           fallback={
             <box flexDirection="row" width="100%">
-              <text fg={theme.text.base} wrapMode="word" flexGrow={1}>
+              <text fg={fade(theme.text.base)} wrapMode="word" flexGrow={1}>
                 {props.toast.message}
               </text>
               {affordance()}
@@ -92,13 +99,13 @@ function ToastSurface(props: {
           }
         >
           <box flexDirection="row" width="100%" marginBottom={1}>
-            <text attributes={TextAttributes.BOLD} fg={theme.text.base}>
+            <text attributes={TextAttributes.BOLD} fg={fade(theme.text.base)}>
               {props.toast.title}
             </text>
             <box flexGrow={1} />
             {affordance()}
           </box>
-          <text fg={theme.text.base} wrapMode="word" width="100%">
+          <text fg={fade(theme.text.base)} wrapMode="word" width="100%">
             {props.toast.message}
           </text>
         </Show>
