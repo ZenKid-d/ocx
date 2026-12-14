@@ -121,7 +121,7 @@ export function DialogUsage() {
               ...go().map((row) => ({
                 title: row.title,
                 value: row.value,
-                category: "ocx Go",
+                category: "OpenCode Go",
                 description: `resets ${formatReset(row.meter.resetsAt)}`,
                 footer: `${Math.round(row.meter.percent)}% used`,
                 footerColor: row.meter.limited ? theme.text.feedback.error.base : undefined,
@@ -150,7 +150,7 @@ export function DialogUsage() {
       <Match when={limits.info() === null}>
         <DialogLayout header={<DialogHeader title="Usage" />}>
           <text fg={theme.text.muted} wrapMode="word">
-            Sign in to ocx Console with /connect to see your workspace's usage limits.
+            Sign in to OpenCode Console with /connect to see your workspace's usage limits.
           </text>
         </DialogLayout>
       </Match>
@@ -302,7 +302,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     if (go) return { ...go, key: shortcut() ?? "/models" }
     if (error.type === "provider.go-limit")
       return {
-        title: `ocx Go ${[goLimitName(error), "usage limit reached"].filter(Boolean).join(" ")}`,
+        title: `OpenCode Go ${[goLimitName(error), "usage limit reached"].filter(Boolean).join(" ")}`,
         body: `${resets}Switch to a free model with`,
         key: shortcut() ?? "/models",
         link: { label: "Or turn on Extra Usage on your Go page to keep going now:", href: goLimitLink(error) },
@@ -318,7 +318,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     if (error.status === 402 && limits.served(value.model.providerID))
       return {
         title: `${limits.info()?.workspace.name ?? "Your workspace"} is out of credits`,
-        body: "Paid models are paused until an admin adds credits in ocx Console.",
+        body: "Paid models are paused until an admin adds credits in OpenCode Console.",
       }
     return undefined
   })
@@ -333,8 +333,8 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   // Console's free limit says the workspace has Go while this client is still on a free model: the fix is to pick a
   // Go model, not a step in Console's metadata.
   if (error.type === "provider.go-active")
-    return { title: "ocx Go is active", body: "Switch to an ocx Go model with" }
-  // Any provider can answer 402 with a body, so only ocx Console's own gets Go's wording.
+    return { title: "OpenCode Go is active", body: "Switch to an OpenCode Go model with" }
+  // Any provider can answer 402 with a body, so only OpenCode Console's own gets Go's wording.
   const funding = error.status === 402 && fromConsole
   if (!funding && error.type !== "provider.go-limit" && error.type !== "provider.go-access") return
   const refusal = GoRefusal.decode(error.response?.body)
@@ -347,7 +347,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   const admin = (text: string) => (links.length > 0 ? "" : `${text} `)
   if (funding) {
     if (refusal.source === undefined || (links.length === 0 && refusal.workspace === undefined)) return
-    const title = refusal.source === "go_balance" ? "ocx Go limit used up" : "Your balance is empty"
+    const title = refusal.source === "go_balance" ? "OpenCode Go limit used up" : "Your balance is empty"
     const empty = refusal.source === "go_balance" ? "Your balance has run out. " : ""
     return {
       title,
@@ -356,7 +356,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
     }
   }
   if (error.type === "provider.go-limit") {
-    const title = `ocx ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
+    const title = `OpenCode ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
     if (links.length === 0 && refusal.workspace === undefined) return
     return {
       title,
@@ -367,17 +367,17 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   if (links.length === 0) return
   const body = (text: string) => ({ body: `${text} Switch to a free model with`, links })
   if (refusal.reason === "ended")
-    return { title: `ocx ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
+    return { title: `OpenCode ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
   if (refusal.reason === "paused")
     return refusal.resumesAt === undefined
-      ? { title: `ocx ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
+      ? { title: `OpenCode ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
       : {
-          title: `ocx ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
+          title: `OpenCode ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
           ...body("It resumes on its own then."),
         }
   if (refusal.reason === "lapsed")
     return {
-      title: `ocx ${plan} is waiting for its renewal`,
+      title: `OpenCode ${plan} is waiting for its renewal`,
       ...body(
         refusal.action?.kind === "pay"
           ? `${plan} comes back as soon as next month is paid.`

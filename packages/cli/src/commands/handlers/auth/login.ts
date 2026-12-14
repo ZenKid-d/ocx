@@ -78,7 +78,7 @@ const findIntegration = Effect.fn("cli.auth.login.integration")(function* (clien
   return yield* resolveIntegration(integrations, id)
 })
 
-// ocx Go connects through ocx, so it's only offered to people who already saved a Go key.
+// OpenCode Go connects through ocx, so it's only offered to people who already saved a Go key.
 export function loginChoices(integrations: IntegrationInfo[]): IntegrationChoice[] {
   return integrations
     .filter((integration) => connectMethods(integration).length > 0)

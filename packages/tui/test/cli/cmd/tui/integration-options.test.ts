@@ -25,10 +25,10 @@ describe("integrationOptions", () => {
         integration({ id: "custom-z", name: "Zebra" }),
         integration({ id: "claude-agent", name: "Claude Agent" }),
         integration({ id: "anthropic", name: "Anthropic" }),
-        integration({ id: "opencode", name: "ocx Zen" }),
+        integration({ id: "opencode", name: "OpenCode Zen" }),
         integration({
           id: "opencode-go",
-          name: "ocx Go",
+          name: "OpenCode Go",
           connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
         }),
       ]).map((item) => item.id),
@@ -56,13 +56,13 @@ describe("integrationOptions", () => {
     expect(integrationOptions([claude]).map((item) => item.id)).toEqual(["claude-agent"])
   })
 
-  test("hides ocx Go until a Go key is saved", () => {
+  test("hides OpenCode Go until a Go key is saved", () => {
     expect(
       integrationOptions([
-        integration({ id: "opencode", name: "ocx Zen" }),
+        integration({ id: "opencode", name: "OpenCode Zen" }),
         integration({
           id: "opencode-go",
-          name: "ocx Go",
+          name: "OpenCode Go",
           connections: [{ type: "env", name: "OPENCODE_API_KEY" }],
         }),
       ]).map((item) => item.id),

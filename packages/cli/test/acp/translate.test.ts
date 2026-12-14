@@ -155,7 +155,7 @@ const rows: Row[] = [
     expected: { terminal: "succeeded", failure: "ACPAuthRequiredError" },
   },
   {
-    name: "fails a refusal for ocx Go's standing as a service failure, not auth",
+    name: "fails a refusal for OpenCode Go's standing as a service failure, not auth",
     events: live(failed(root, { type: "provider.go-access", message: "Go has ended" })),
     expected: { failure: "ACPServiceFailureError" },
   },

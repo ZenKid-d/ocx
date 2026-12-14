@@ -36,7 +36,7 @@ const tokenSharingMessages = {
 }
 
 const FREE_USAGE_LIMIT_MESSAGE =
-  "Free usage limit reached. Connect a provider or subscribe to ocx Go to keep going, or switch models."
+  "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
 const BUDGET_LIMIT_MESSAGE = "Workspace usage limit reached. Model use is paused until the limit resets."
 const MODEL_BUDGET_LIMIT_MESSAGE = "You've reached the spend limit for this model. Switch models to keep going."
 const CERTIFICATE_HINT =
@@ -64,7 +64,7 @@ export function toSessionError(cause: unknown): SessionError.Error {
       if (reason.body?.includes("FreeLimitGoActiveError"))
         return {
           ...providerError("provider.go-active", reason),
-          message: "ocx Go is active. Switch to an ocx Go model to keep going.",
+          message: "OpenCode Go is active. Switch to an OpenCode Go model to keep going.",
         }
       if (reason.body?.includes("FreeUsageLimitError"))
         return { ...providerError("provider.free-limit", reason), message: FREE_USAGE_LIMIT_MESSAGE }
@@ -172,19 +172,19 @@ export function contentFilterError(summary: string, detail: string | undefined):
   return { type: "provider.content-filter", message: detail ? `${summary}: ${detail}` : summary }
 }
 
-// ocx Console names what a refusing budget covers, in its envelope's metadata or, for Google clients, ErrorInfo.
+// OpenCode Console names what a refusing budget covers, in its envelope's metadata or, for Google clients, ErrorInfo.
 function budgetLimit(reason: AIError["reason"]): SessionError.Error {
   if (/"coverage"\s*:\s*"models"/.test(reason.body ?? ""))
     return { ...providerError("provider.model-budget-limit", reason), message: MODEL_BUDGET_LIMIT_MESSAGE }
   return { ...providerError("provider.budget-limit", reason), message: BUDGET_LIMIT_MESSAGE }
 }
 
-// ocx Console names the Go limit that refused the request (5 hour, weekly or monthly) in its envelope's metadata.
+// OpenCode Console names the Go limit that refused the request (5 hour, weekly or monthly) in its envelope's metadata.
 function goLimit(reason: AIError["reason"]): SessionError.Error {
   const name = /"limitName"\s*:\s*"([^"]+)"/.exec(reason.body ?? "")?.[1]
   return {
     ...providerError("provider.go-limit", reason),
-    message: `ocx Go ${name ? `${name} ` : ""}usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in ocx Console to keep going.`,
+    message: `OpenCode Go ${name ? `${name} ` : ""}usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.`,
   }
 }
 

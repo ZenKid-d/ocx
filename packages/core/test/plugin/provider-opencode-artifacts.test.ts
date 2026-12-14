@@ -143,7 +143,7 @@ describe("OpencodePlugin artifacts", () => {
         expect(yield* artifacts.providers()).toContainEqual(
           Artifact.Provider.make({
             id: Artifact.ProviderID.make("console"),
-            name: "ocx Console",
+            name: "OpenCode Console",
             capabilities: ["static"],
             audiences: ["private"],
             defaultAudience: "private",
@@ -243,7 +243,7 @@ describe("OpencodePlugin artifacts", () => {
         const created = yield* artifacts.create({ title: "Report", files })
         console.state.gone = true
         const error = yield* Effect.flip(artifacts.get(created.id))
-        expect(String(error)).toContain(`ocx Console has no artifact named ${console.state.published[0]?.slug}`)
+        expect(String(error)).toContain(`OpenCode Console has no artifact named ${console.state.published[0]?.slug}`)
       }),
     ),
   )

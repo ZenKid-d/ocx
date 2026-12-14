@@ -180,7 +180,7 @@ test("lists every provider of the integration just connected", async () => {
             },
             {
               id: "opencode-go",
-              name: "ocx Go",
+              name: "OpenCode Go",
               integrationID: "opencode",
               activation: "enabled",
               package: "opencode",

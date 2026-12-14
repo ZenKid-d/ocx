@@ -4,7 +4,7 @@ import { GoRefusal } from "../src/go-refusal.js"
 const body = (metadata: unknown) => JSON.stringify({ error: { type: "permission_error", message: "…" }, metadata })
 
 describe("GoRefusal.decode", () => {
-  test("reads the standing, when Go resumes and the action ocx Console offers", () => {
+  test("reads the standing, when Go resumes and the action OpenCode Console offers", () => {
     expect(
       GoRefusal.decode(
         body({
@@ -71,7 +71,7 @@ describe("GoRefusal.decode", () => {
     })
   })
 
-  test("offers only actions that open ocx Console over HTTPS", () => {
+  test("offers only actions that open OpenCode Console over HTTPS", () => {
     const action = (url: string) =>
       GoRefusal.decode(body({ reason: "ended", action: { kind: "renew", url } }))?.action?.url
     expect(action("https://opencode.ai/console/wrk_go/go?comeback=1")).toBe(

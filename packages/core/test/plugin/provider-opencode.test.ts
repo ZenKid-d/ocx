@@ -1091,7 +1091,7 @@ describe("OpencodePlugin", () => {
             type: "error",
             error: {
               type: "FreeLimitGoActiveError",
-              message: "Free usage limit reached. This workspace has ocx Go.",
+              message: "Free usage limit reached. This workspace has OpenCode Go.",
             },
             metadata: { workspace: "wrk_go", reason: "go_active" },
           }
@@ -1177,7 +1177,7 @@ describe("OpencodePlugin", () => {
             type: "error",
             error: {
               type: "FreeLimitGoActiveError",
-              message: "Free usage limit reached. This workspace has ocx Go.",
+              message: "Free usage limit reached. This workspace has OpenCode Go.",
             },
             metadata: { workspace: "wrk_go", reason: "go_active" },
           }
@@ -1353,7 +1353,7 @@ describe("OpencodePlugin", () => {
 
           expect((yield* integrations.get(Integration.ID.make("opencode")))?.connections[0]?.status).toEqual({
             status: "needs_auth",
-            message: "Reconnect ocx Console to continue",
+            message: "Reconnect OpenCode Console to continue",
           })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ refresh: "revoked" })
         }),
@@ -1420,7 +1420,7 @@ describe("OpencodePlugin", () => {
           yield* addPlugin().pipe(inProcess(server))
           yield* drain
 
-          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect ocx Console to continue" })
+          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect OpenCode Console to continue" })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ access: "revoked" })
 
           state.revoked = false
@@ -1484,7 +1484,7 @@ describe("OpencodePlugin", () => {
         const path = new URL(request.url).pathname
         if (path === "/api/v2/config") {
           state.configs++
-          return Response.json({ providers: state.config ? { "opencode-go": { name: "ocx Go" } } : {} })
+          return Response.json({ providers: state.config ? { "opencode-go": { name: "OpenCode Go" } } : {} })
         }
         if (path === "/zen/go/v1/usage") return state.go ? Response.json(goUsage) : new Response(null, { status: 403 })
         if (path === "/api/policies/current-budgets") return Response.json([])
@@ -2048,7 +2048,7 @@ describe("OpencodePlugin", () => {
       expect(yield* catalog.get(Provider.ID.make("remote"))).toBeUndefined()
       const instructions = yield* discovery.list()
       expect(
-        Array.isArray(instructions) ? instructions.filter((file) => file.path.startsWith("ocx Console")) : [],
+        Array.isArray(instructions) ? instructions.filter((file) => file.path.startsWith("OpenCode Console")) : [],
       ).toEqual([])
       expect(yield* skills.get(Skill.ID.make("deploy"))).toBeUndefined()
       expect((yield* tools.list()).some((tool) => tool.id.startsWith("console_watch"))).toBe(false)
@@ -2079,7 +2079,7 @@ describe("OpencodePlugin", () => {
       const loaded = Effect.all([discovery.list(), skills.get(Skill.ID.make("deploy"))]).pipe(
         Effect.map(([files, skill]) => ({
           instructions: Array.isArray(files)
-            ? files.filter((file) => file.path.startsWith("ocx Console")).map((file) => file.content)
+            ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
             : [],
           skill: skill?.description,
         })),
@@ -2139,7 +2139,7 @@ describe("OpencodePlugin", () => {
           .pipe(
             Effect.map((files) =>
               Array.isArray(files)
-                ? files.filter((file) => file.path.startsWith("ocx Console")).map((file) => file.content)
+                ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
                 : [],
             ),
           )
@@ -2202,7 +2202,7 @@ describe("OpencodePlugin", () => {
       const files = yield* discovery.list()
       expect(
         Array.isArray(files)
-          ? files.filter((file) => file.path.startsWith("ocx Console")).map((file) => file.content)
+          ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
           : [],
       ).toEqual(["Use tabs."])
     }),

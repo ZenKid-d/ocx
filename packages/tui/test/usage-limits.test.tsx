@@ -109,7 +109,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
           data: [
             {
               id: "opencode",
-              name: "ocx Console",
+              name: "OpenCode Console",
               methods: [],
               connections: [{ type: "credential", method: "oauth", id: "cred_console", label: "Acme" }],
             },
@@ -195,7 +195,7 @@ test("a Go-active refusal points at the model picker", async () => {
               finish: "error",
               error: {
                 type: "provider.go-active",
-                message: "ocx Go is active. Switch to an ocx Go model to keep going.",
+                message: "OpenCode Go is active. Switch to an OpenCode Go model to keep going.",
                 status: 429,
               },
               time: { created: 2, completed: 3 },
@@ -226,9 +226,9 @@ test("a Go-active refusal points at the model picker", async () => {
 
   await setup.ready
   await setup.waitForFrame((frame) => frame.includes("Refactor the parser"))
-  await setup.waitForFrame((frame) => frame.includes("ocx Go is active"))
+  await setup.waitForFrame((frame) => frame.includes("OpenCode Go is active"))
   const frame = setup.captureCharFrame()
-  expect(frame).toContain("Switch to an ocx Go model with")
+  expect(frame).toContain("Switch to an OpenCode Go model with")
   expect(frame).toContain("to continue.")
 })
 
@@ -271,7 +271,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
         if (url.pathname === "/api/agent")
           return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
         if (url.pathname === "/api/provider")
-          return json({ location, data: [{ id: "opencode-go", integrationID: "opencode", name: "ocx Go" }] })
+          return json({ location, data: [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] })
         if (url.pathname === "/api/model")
           return json({ location, data: [{ ...model("glm-5-go", "GLM-5", 1), providerID: "opencode-go" }] })
         if (url.pathname === "/api/experimental/usage/limits")
@@ -295,13 +295,13 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
   }
 
   const on = await open(true)
-  expect(on).toContain("ocx Go")
+  expect(on).toContain("OpenCode Go")
   expect(on).toMatch(/5-hour resets .+100% used/)
   expect(on).toMatch(/Weekly resets .+62% used/)
   expect(on).toMatch(/Monthly resets .+30% used/)
   expect(on).not.toContain("No limits apply")
   // The prompt stays as it was: the allowance shows only in /usage.
-  expect(on).not.toMatch(/ocx Go +\d+% used/)
+  expect(on).not.toMatch(/OpenCode Go +\d+% used/)
 
   const off = await open(false)
   expect(off).not.toContain("5-hour")

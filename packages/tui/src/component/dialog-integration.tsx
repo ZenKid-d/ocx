@@ -1420,7 +1420,7 @@ async function connected(
   const who = added && !added.label.startsWith(integration.name) ? ` as ${added.label}` : ""
   toast.show({ variant: "success", message: `Connected ${integration.name}${who}` })
   if (onConnected) {
-    // One integration can serve several providers, such as ocx's workspace models and ocx Go, so the
+    // One integration can serve several providers, such as ocx's workspace models and OpenCode Go, so the
     // model picker that follows lists all of them rather than the first.
     onConnected(
       (data.location.provider.list(location) ?? []).some(

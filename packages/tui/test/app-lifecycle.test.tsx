@@ -1820,7 +1820,7 @@ test("server plugin failures share one notice and use source names before an ID 
   expect(setup.captureCharFrame()).toContain("Open plugins")
 })
 
-test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
+test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
   await using state = await tmpdir()
   const baseNow = 1_700_000_000_000
   let currentNow = baseNow
@@ -1891,8 +1891,8 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
         return json({
           location,
           data: [
-            { id: "opencode", name: "ocx Zen" },
-            ...(authorized ? [{ id: "opencode-go", integrationID: "opencode", name: "ocx Go" }] : []),
+            { id: "opencode", name: "OpenCode Zen" },
+            ...(authorized ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model")
@@ -1906,12 +1906,12 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
           data: [
             {
               id: "opencode",
-              name: "ocx Console",
+              name: "OpenCode Console",
               methods: [
                 {
                   id: "device",
                   type: "oauth",
-                  label: "ocx Console account",
+                  label: "OpenCode Console account",
                   form: [
                     {
                       key: "server",
@@ -1930,7 +1930,7 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
             },
             {
               id: "opencode-go",
-              name: "ocx Go",
+              name: "OpenCode Go",
               methods: [{ type: "key", label: "Enter Go API key" }],
               connections: [],
             },
@@ -2014,13 +2014,13 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
   using openSpy = spyOn(Open, "openUrl").mockResolvedValue(undefined as never)
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   const upsell = setup.captureCharFrame()
-  expect(upsell).toContain("ocx Go gives you reliable access")
+  expect(upsell).toContain("OpenCode Go gives you reliable access")
   expect(upsell).toContain("▀▀▀▀ ▀▀▀▀")
   expect(upsell).toContain("opencode.ai/go")
   expect(upsell).toContain("don't show again")
   expect(upsell).toContain("dismiss")
   expect(upsell).toContain("subscribe")
-  expect(upsell).not.toContain("Connect ocx Go")
+  expect(upsell).not.toContain("Connect OpenCode Go")
   expect(upsell).not.toContain("Session failed")
   // Dismiss closes the modal, leaves the muted notice, and restores focus to the composer.
   setup.mockInput.pressArrow("left")
@@ -2028,7 +2028,7 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
   await setup.waitForFrame((frame) => !frame.includes("Free limit reached"))
   const frame = setup.captureCharFrame()
   expect(frame).toContain("You've used today's free messages. They reset at")
-  expect(frame).toContain("Upgrade to ocx Go → /connect · Switch model → /models")
+  expect(frame).toContain("Upgrade to OpenCode Go → /connect · Switch model → /models")
   expect(frame).not.toContain("Error:")
   expect(frame).not.toContain("Session failed")
   // The delivered prompt (not the queued one) shows once in the transcript and once more back in the composer.
@@ -2081,7 +2081,7 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
       frame.split("You've used today's free messages").length === 3 && frame.split("Queued follow-up").length === 3,
   )
   expect(setup.captureCharFrame()).not.toContain("Free limit reached")
-  expect(setup.captureCharFrame()).not.toContain("Connect ocx Go")
+  expect(setup.captureCharFrame()).not.toContain("Connect OpenCode Go")
 
   // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts ocx device OAuth directly, selects Go, and resends the saved prompt.
   currentNow = baseNow + 86_400_000
@@ -2109,7 +2109,7 @@ test("free usage limit offers ocx Go once per 24h, transitions Subscribe to Conn
     { methodID: "device", answer: { server: "https://opencode.ai/console" } },
   ])
   const connectFrame = setup.captureCharFrame()
-  expect(connectFrame).toContain("ocx Console account")
+  expect(connectFrame).toContain("OpenCode Console account")
   expect(connectFrame).not.toContain("Enter Go API key")
   expect(connectFrame).not.toContain("API key (service account)")
   releaseOAuth()
@@ -2198,8 +2198,8 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
         return json({
           location,
           data: [
-            { id: "opencode", name: "ocx Zen" },
-            ...(goEntitled ? [{ id: "opencode-go", integrationID: "opencode", name: "ocx Go" }] : []),
+            { id: "opencode", name: "OpenCode Zen" },
+            ...(goEntitled ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model") {
@@ -2215,9 +2215,9 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           data: [
             {
               id: "opencode",
-              name: "ocx Console",
+              name: "OpenCode Console",
               methods: [
-                { id: "device", type: "oauth", label: "ocx Console account" },
+                { id: "device", type: "oauth", label: "OpenCode Console account" },
                 { type: "key", label: "API key (service account)" },
               ],
               connections: connected
@@ -2512,7 +2512,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
       if (url.pathname === "/api/integration")
         return json({
           location: { directory, project: { id: "proj_test", directory, canonical: directory } },
-          data: [{ id: "opencode-go", name: "ocx Go", methods: [{ type: "key" }], connections: [] }],
+          data: [{ id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] }],
         })
       if (url.pathname === `/api/session/${session.id}/message`)
         return json({
@@ -2576,7 +2576,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
         data: [
           {
             id: "opencode-go",
-            name: "ocx Go",
+            name: "OpenCode Go",
             methods: [{ id: "device", type: "oauth", label: "Sign in with your ocx account" }, { type: "key" }],
             connections: [],
           },
@@ -2665,7 +2665,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
   expect(frame).toContain("Draft in progress")
   expect(frame.split("Refactor the parser").length).toBe(2)
   expect(frame).not.toContain("Free limit reached")
-  expect(frame).not.toContain("Connect ocx Go")
+  expect(frame).not.toContain("Connect OpenCode Go")
 })
 
 test("Go usage limit restores the prompt and explains the limit with its reset time instead of an error", async () => {
@@ -2681,7 +2681,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   }
   const error = {
     type: "provider.go-limit",
-    message: "ocx Go 5 hour usage limit reached.",
+    message: "OpenCode Go 5 hour usage limit reached.",
     status: 429,
     response: {
       body: JSON.stringify({
@@ -2731,7 +2731,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   })
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("ocx Go 5-hour limit reached") &&
+      frame.includes("OpenCode Go 5-hour limit reached") &&
       frame.includes("An owner or admin can turn on Use balance.") &&
       frame.split("Refactor the parser").length === 3,
   )
@@ -2775,7 +2775,7 @@ async function goNoticeFrame(
         return json({
           location: { directory, project: { id: "proj_test", directory, canonical: directory } },
           data: [
-            { id: "opencode-go", integrationID: "opencode", name: "ocx Go" },
+            { id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" },
             { id: "acme", name: "Acme" },
           ],
         })
@@ -2827,10 +2827,10 @@ async function goNoticeFrame(
 const goPage = "https://opencode.ai/console/wrk_go/go"
 const goEnded = {
   type: "provider.go-access",
-  message: "An active ocx Go subscription is required to use ocx Go models.",
+  message: "An active OpenCode Go subscription is required to use OpenCode Go models.",
   status: 403,
   body: {
-    error: { type: "permission_error", message: "An active ocx Go subscription is required." },
+    error: { type: "permission_error", message: "An active OpenCode Go subscription is required." },
     metadata: { workspace: "wrk_go", reason: "ended", action: { kind: "renew", url: `${goPage}?comeback=1` } },
   },
 }
@@ -2839,12 +2839,12 @@ test("a Go usage limit on Go links Use balance and Go Plus from the gateway's me
   const frame = await goNoticeFrame(
     {
       type: "provider.go-limit",
-      message: "ocx Go 5 hour usage limit reached.",
+      message: "OpenCode Go 5 hour usage limit reached.",
       status: 429,
       retryAfterMs: 3_600_000,
       body: {
         type: "error",
-        error: { type: "GoUsageLimitError", message: "ocx Go usage limit reached" },
+        error: { type: "GoUsageLimitError", message: "OpenCode Go usage limit reached" },
         metadata: {
           workspace: "wrk_go",
           limitName: "5 hour",
@@ -2856,7 +2856,7 @@ test("a Go usage limit on Go links Use balance and Go Plus from the gateway's me
     },
     { until: "Upgrade to Go Plus:" },
   )
-  expect(frame).toContain("ocx Go 5-hour limit reached")
+  expect(frame).toContain("OpenCode Go 5-hour limit reached")
   expect(frame).toContain("Resets ")
   expect(frame).toContain("Switch to a free model with")
   expect(frame).toContain("Turn on Use balance:")
@@ -2874,26 +2874,26 @@ test.each(["go", "go-teams"])(
     const frame = await goNoticeFrame(
       {
         type: "provider.go-limit",
-        message: "ocx Go monthly usage limit reached.",
+        message: "OpenCode Go monthly usage limit reached.",
         status: 429,
         body: {
           type: "error",
-          error: { type: "GoUsageLimitError", message: "ocx Go usage limit reached" },
+          error: { type: "GoUsageLimitError", message: "OpenCode Go usage limit reached" },
           metadata: { workspace: "wrk_go", limitName: "monthly", product },
         },
       },
       { until: "An owner or admin can turn on Use balance." },
     )
-    expect(frame).toContain(`ocx ${product === "go-teams" ? "Go Teams" : "Go"} monthly limit reached`)
+    expect(frame).toContain(`OpenCode ${product === "go-teams" ? "Go Teams" : "Go"} monthly limit reached`)
     expect(frame).not.toContain("https://")
   },
 )
 
 const goEmptyBalance = (metadata: unknown) => ({
   type: "provider.quota",
-  message: "Your ocx Go limit is used up. Use balance is on, but your balance is empty.",
+  message: "Your OpenCode Go limit is used up. Use balance is on, but your balance is empty.",
   status: 402,
-  body: { type: "error", error: { type: "CreditsError", message: "Your ocx Go limit is used up." }, metadata },
+  body: { type: "error", error: { type: "CreditsError", message: "Your OpenCode Go limit is used up." }, metadata },
 })
 
 test("an empty balance behind Use balance links Add balance", async () => {
@@ -2902,7 +2902,7 @@ test("an empty balance behind Use balance links Add balance", async () => {
     goEmptyBalance({ workspace: "wrk_go", source: "go_balance", action: { kind: "add_balance", url: billing } }),
     { until: "Add balance:" },
   )
-  expect(frame).toContain("ocx Go limit used up")
+  expect(frame).toContain("OpenCode Go limit used up")
   expect(frame).toContain("Your balance has run out.")
   expect(frame).toContain(billing)
   expect(frame).not.toContain("Error:")
@@ -2917,7 +2917,7 @@ test("another provider's 402 never reads as Go's empty balance", async () => {
     }),
     { until: "Error:", providerID: "acme" },
   )
-  expect(frame).not.toContain("ocx Go limit used up")
+  expect(frame).not.toContain("OpenCode Go limit used up")
   expect(frame).not.toContain("Add balance:")
 })
 
@@ -2930,7 +2930,7 @@ test("a member at an empty balance hears an owner or admin can add balance", asy
 
 test("an ended Go subscription offers to renew instead of an error", async () => {
   const frame = await goNoticeFrame(goEnded, { until: "Renew Go:" })
-  expect(frame).toContain("ocx Go has ended")
+  expect(frame).toContain("OpenCode Go has ended")
   expect(frame).toContain("Your sessions and settings are unchanged.")
   expect(frame).toContain(`${goPage}?comeback=1`)
   expect(frame).not.toContain("Error:")
@@ -2947,7 +2947,7 @@ test("an ended Go Teams subscription names Go Teams for its owner", async () => 
     },
     { until: "Renew Go Teams:" },
   )
-  expect(frame).toContain("ocx Go Teams has ended")
+  expect(frame).toContain("OpenCode Go Teams has ended")
 })
 
 test("an ended Go Plus subscription names Go Plus", async () => {
@@ -2961,7 +2961,7 @@ test("an ended Go Plus subscription names Go Plus", async () => {
     },
     { until: "Renew Go Plus:" },
   )
-  expect(frame).toContain("ocx Go Plus has ended")
+  expect(frame).toContain("OpenCode Go Plus has ended")
 })
 
 test("an ended Go subscription without a step, as a Go Teams member or service key gets, stays an error", async () => {
@@ -2972,7 +2972,7 @@ test("an ended Go subscription without a step, as a Go Teams member or service k
     },
     { until: "Error:" },
   )
-  expect(frame).toContain("Error: An active ocx Go subscription")
+  expect(frame).toContain("Error: An active OpenCode Go subscription")
   expect(frame).not.toContain("Renew Go")
 })
 
@@ -2981,7 +2981,7 @@ test("a paused Go subscription says the day it resumes", async () => {
     {
       ...goEnded,
       body: {
-        error: { type: "permission_error", message: "Your ocx Go subscription is paused." },
+        error: { type: "permission_error", message: "Your OpenCode Go subscription is paused." },
         metadata: {
           workspace: "wrk_go",
           reason: "paused",
@@ -2992,7 +2992,7 @@ test("a paused Go subscription says the day it resumes", async () => {
     },
     { until: "Resume Go:" },
   )
-  expect(frame).toContain("ocx Go is paused until Jan 10")
+  expect(frame).toContain("OpenCode Go is paused until Jan 10")
   expect(frame).toContain("It resumes on its own then.")
 })
 
