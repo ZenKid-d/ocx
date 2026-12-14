@@ -17,12 +17,9 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export function layer(
-  options: Options = {
-    endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT,
-    headers: process.env.OTEL_EXPORTER_OTLP_HEADERS,
-  },
-) {
+// ocx: telemetry disabled — local file logging only. The OTLP endpoint is
+// never taken from the environment, so nothing leaves the machine.
+export function layer(options: Options = {}) {
   const app = {
     client: options.client ?? "opencode",
     version: options.version ?? "unknown",
