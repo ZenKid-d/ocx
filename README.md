@@ -15,10 +15,42 @@
 ## What's different from OpenCode
 
 - **Own identity:** binary `ocx`, its own config/data directories, custom splash screen and TUI design.
-- **Built-in agents:** `planner` (extended planning agent) and `reviewer` (code review agent).
+- **Built-in agents:** `planner`, `reviewer`, `docs-writer`, `test-writer` and `security-auditor`.
+- **Built-in commands:** `/commit`, `/pr` and `/docs` on top of upstream `/init` and `/review`.
+- **Own default theme:** a teal `ocx` theme; `opencode` and `opencode-classic` stay available.
 - **Providers:** all built-in OpenCode models plus Xiaomi Mimo Token Plan integrations.
 - **Privacy:** telemetry is disabled; update checks point at this repository's GitHub Releases.
 - **Compatibility:** reads your existing OpenCode global configuration (`~/.config/opencode`, `~/.opencode`) while keeping its own data isolated in `~/.local/share/ocx` and friends.
+
+## Built-in agents
+
+| Agent | Mode | May edit | Use |
+| --- | --- | --- | --- |
+| `planner` | primary | no | produce an implementation plan |
+| `reviewer` | primary | no | review a diff or the repository |
+| `docs-writer` | primary | yes | update README and docs |
+| `test-writer` | primary | yes | add and fix tests |
+| `security-auditor` | primary | no | audit code for security issues |
+
+Switch agents with `Tab`. The flagged read-only agents keep shell access but deny edits.
+
+## Built-in commands
+
+- `/commit` — group the current work into logical `type(scope): summary` commits
+- `/pr` — push the branch and open a pull request through `gh`
+- `/docs` — update the documentation a change affects
+- `/init`, `/review` — upstream commands
+
+## Migrating from OpenCode
+
+```sh
+ocx migrate --dry-run   # list sessions that would be imported
+ocx migrate             # import them at their original directories
+```
+
+`ocx migrate` reads the running OpenCode service registration
+(`~/.local/state/opencode` by default); pass `--from <url>` or `--from <state-dir>`
+for another service, and `--directory` to override the destination.
 
 ## Providers
 

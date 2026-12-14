@@ -1,0 +1,64 @@
+name: upstream
+
+# Merges anomalyco/opencode's dev branch into a pull request once a week, so the
+# fork stays close to upstream and conflicts stay small. The PR runs the normal
+# CI; review and merge it like any other change.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dev
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge upstream/dev
+        id: merge
+        run: |
+          git config user.name "ocx bot"
+          git config user.email "bot@users.noreply.github.com"
+          git remote add upstream https://github.com/anomalyco/opencode.git
+          git fetch --no-tags upstream dev
+          if git merge-base --is-ancestor upstream/dev HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream is already merged."
+            exit 0
+          fi
+          if ! git merge --no-edit upstream/dev; then
+            git merge --abort
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Upstream merge conflicts with dev; merge it locally and push the result."
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git log --oneline -n 5 upstream/dev..HEAD
+
+      - name: Open or update the pull request
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git push origin HEAD:upstream-merge --force
+          body=$(printf 'Automated merge of `anomalyco/opencode@dev` into `dev`.\n\nReview the conflicts-free result, wait for CI, and merge when green. The release workflow picks the merge up on the next tag.\n')
+          if gh pr view upstream-merge --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh pr edit upstream-merge --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base dev --head upstream-merge \
+              --title "chore: merge upstream/dev" --body "$body"
+          fi
