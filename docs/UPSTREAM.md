@@ -7,7 +7,14 @@
 - `origin` — https://github.com/ZenKid-d/ocx.git (форк)
 - `upstream` — https://github.com/anomalyco/opencode.git (апстрим)
 
-## Процесс обновления (каждый релиз апстрима)
+## Автоматический мёрж (по понедельникам)
+
+`.github/workflows/upstream.yml` раз в неделю (и по кнопке) вливает
+`upstream/dev` в ветку `upstream-merge` и открывает PR в `dev`.
+Дальше — как обычный PR: дождаться зелёного CI и смержить.
+Если есть конфликты, workflow падает с ошибкой: смержить локально по шагам ниже.
+
+## Процесс обновления (вручную, каждый релиз апстрима)
 
 ```sh
 git fetch upstream
