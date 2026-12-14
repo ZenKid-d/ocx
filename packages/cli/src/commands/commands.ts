@@ -107,6 +107,23 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
         ),
       },
     }),
+    Spec.make("migrate", {
+      description: "Import sessions from an installed OpenCode service into ocx",
+      params: {
+        from: Flag.String("from").pipe(
+          Flag.withDescription("Source service URL, or the state directory holding its registration"),
+          Flag.optional,
+        ),
+        directory: Flag.String("directory").pipe(
+          Flag.withDescription("Directory the imported sessions belong to (defaults to the current directory)"),
+          Flag.optional,
+        ),
+        dryRun: Flag.Boolean("dry-run").pipe(
+          Flag.withDescription("List what would be imported without writing anything"),
+          Flag.withDefault(false),
+        ),
+      },
+    }),
     Spec.make("uninstall", {
       description: "Uninstall ocx, keeping session data, configuration, and state",
       params: {
