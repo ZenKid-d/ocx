@@ -410,7 +410,7 @@ fn discover_lists_subdirectories_by_name() {
 #[cfg(unix)]
 #[test]
 fn local_source_resolves_paths_and_urls_but_not_packages() {
-    let dir = Path::new("/home/me/.config/opencode");
+    let dir = Path::new("/home/me/.config/ocx");
     assert_eq!(local_source("./plugins/x", dir), Some(dir.join("plugins/x")));
     assert_eq!(local_source("../x.wasm", dir), Some("/home/me/.config/x.wasm".into()));
     assert_eq!(local_source("/abs/x", dir), Some("/abs/x".into()));

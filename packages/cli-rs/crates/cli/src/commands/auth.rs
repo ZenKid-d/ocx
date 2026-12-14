@@ -1697,8 +1697,8 @@ mod tests {
             integration("google-ai-plan", "Google AI Ultra plan", None, ""),
             integration("linear", "Linear", Some(r#"{"source":"mcp"}"#), ""),
             integration("github", "GitHub", Some(r#"{"source":"mcp"}"#), ""),
-            integration("opencode", "OpenCode Console", None, ""),
-            integration("opencode-go", "OpenCode Go", None, go),
+            integration("opencode", "ocx Console", None, ""),
+            integration("opencode-go", "ocx Go", None, go),
         ]);
         let actual: Vec<(&str, &str, bool)> =
             choices.iter().map(|choice| (choice.value.as_str(), choice.category, choice.connected)).collect();

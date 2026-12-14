@@ -41,7 +41,7 @@ impl TsCommand {
                 search(
                     &path,
                     var("PATHEXT").as_deref(),
-                    "opencode",
+                    "ocx",
                     |path| path.is_file(),
                     |path| std::fs::read_to_string(path).ok(),
                 )
@@ -49,7 +49,7 @@ impl TsCommand {
         } else {
             None
         };
-        Self::new(found.map_or_else(|| "opencode".into(), PathBuf::into_os_string))
+        Self::new(found.map_or_else(|| "ocx".into(), PathBuf::into_os_string))
     }
 
     pub fn new(program: impl Into<OsString>) -> Self {
@@ -156,8 +156,8 @@ mod tests {
         let from = |value: Option<&str>| {
             TsCommand::from_vars(|name| (name == "OPENCODE_TS_BIN").then_some(value).flatten().map(OsString::from))
         };
-        assert_eq!(from(None).program, "opencode");
-        assert_eq!(from(Some("")).program, "opencode");
+        assert_eq!(from(None).program, "ocx");
+        assert_eq!(from(Some("")).program, "ocx");
         assert_eq!(from(Some("/x/opencode")).program, "/x/opencode");
         // Expected (the bundled layout): the bundled binary comes after the variable and before `PATH`.
         let path = |name: &str| (name == "PATH").then(|| OsString::from("/usr/bin"));
@@ -220,7 +220,7 @@ mod tests {
             (None, vec![winget.clone()], "", Some(winget.clone())),
             // Only PATHEXT's extensions count, and the extensionless sh shim never does.
             (Some(".EXE"), vec![cmd.clone()], EXE_SHIM, None),
-            (None, vec![npm.join("opencode"), npm.join("opencode.ps1")], "", None),
+            (None, vec![npm.join("ocx"), npm.join("opencode.ps1")], "", None),
             (Some(".BAT"), vec![npm.join("opencode.bat")], "", Some(npm.join("opencode.bat"))),
         ];
         for (pathext, files, shim, expected) in cases {
@@ -233,7 +233,7 @@ mod tests {
     #[test]
     fn a_found_cmd_shim_spawns_with_its_arguments() {
         let dir = opencode_util::temp::tempdir().unwrap();
-        std::fs::write(dir.path().join("opencode"), "#!/bin/sh\n").unwrap();
+        std::fs::write(dir.path().join("ocx"), "#!/bin/sh\n").unwrap();
         std::fs::write(dir.path().join("opencode.cmd"), "@ECHO off\r\nECHO %*\r\n").unwrap();
         let ts = TsCommand::resolve(
             |name| match name {
@@ -255,7 +255,7 @@ mod tests {
     fn a_quoted_directory_keeps_its_semicolon() {
         let shim = Path::new("tool;cache").join("opencode.cmd");
         let found =
-            search(std::ffi::OsStr::new("C:\\x;\"tool;cache\";D:\\y"), None, "opencode", |path| path == shim, |_| None);
+            search(std::ffi::OsStr::new("C:\\x;\"tool;cache\";D:\\y"), None, "ocx", |path| path == shim, |_| None);
         assert_eq!(found, Some(shim));
     }
 }

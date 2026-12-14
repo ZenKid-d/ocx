@@ -132,9 +132,9 @@ function waitForRequest(input: Partial<Permission.AssertInput> = {}) {
 
 test("Permission.site saves a web URL's site as written, and only the URL itself when its site isn't plain", () => {
   expect(Permission.site("https://opencode.ai/docs/x?y#z")).toEqual(["https://opencode.ai", "https://opencode.ai/*"])
-  expect(Permission.site("HTTPS://OpenCode.ai:8443")).toEqual([
-    "HTTPS://OpenCode.ai:8443",
-    "HTTPS://OpenCode.ai:8443/*",
+  expect(Permission.site("HTTPS://ocx.ai:8443")).toEqual([
+    "HTTPS://ocx.ai:8443",
+    "HTTPS://ocx.ai:8443/*",
   ])
   // URL parsers end the site at a backslash, so this goes to evil.com.
   expect(Permission.site("https://evil.com\\@opencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])

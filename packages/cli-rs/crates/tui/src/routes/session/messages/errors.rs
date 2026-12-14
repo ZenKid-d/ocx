@@ -133,7 +133,7 @@ impl StepError {
                     None => "You've used today's free messages.".to_owned(),
                 };
                 let second = vec![
-                    Span::styled("Upgrade to OpenCode Go → ", Style::new().fg(muted)),
+                    Span::styled("Upgrade to ocx Go → ", Style::new().fg(muted)),
                     Span::styled("/connect", Style::new().fg(base)),
                     Span::styled(" · Switch model → ", Style::new().fg(muted)),
                     Span::styled("/models", Style::new().fg(base)),
@@ -289,8 +289,8 @@ fn limit_notice(
     match error.r#type.as_str() {
         "provider.go-limit" => {
             let title = match body.and_then(|body| json_string(body, "limitName")) {
-                Some(limit) => format!("OpenCode Go {limit} usage limit reached"),
-                None => "OpenCode Go usage limit reached".to_owned(),
+                Some(limit) => format!("ocx Go {limit} usage limit reached"),
+                None => "ocx Go usage limit reached".to_owned(),
             };
             let link = match body.and_then(|body| json_string(body, "workspace")).filter(|id| valid_workspace(id)) {
                 Some(workspace) => format!("https://opencode.ai/console/{workspace}/go"),
@@ -321,7 +321,7 @@ fn limit_notice(
             let workspace = local.usage().flatten().and_then(|info| info.workspace.name.clone());
             Some(LimitNotice {
                 title: format!("{} is out of credits", workspace.as_deref().unwrap_or("Your workspace")),
-                body: "Paid models are paused until an admin adds credits in OpenCode Console.".to_owned(),
+                body: "Paid models are paused until an admin adds credits in ocx Console.".to_owned(),
                 key: None,
                 links: Vec::new(),
             })
@@ -337,8 +337,8 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
     // Go model, not a step in Console's metadata.
     if error.r#type == "provider.go-active" {
         return Some(LimitNotice {
-            title: "OpenCode Go is active".to_owned(),
-            body: "Switch to an OpenCode Go model with".to_owned(),
+            title: "ocx Go is active".to_owned(),
+            body: "Switch to an ocx Go model with".to_owned(),
             key: None,
             links: Vec::new(),
         });
@@ -363,7 +363,7 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
         }
         let go = source == "go_balance";
         return Some(LimitNotice {
-            title: if go { "OpenCode Go limit used up" } else { "Your balance is empty" }.to_owned(),
+            title: if go { "ocx Go limit used up" } else { "Your balance is empty" }.to_owned(),
             body: format!(
                 "{}{}Switch to a free model with",
                 if go { "Your balance has run out. " } else { "" },
@@ -378,9 +378,9 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
             return None;
         }
         let title = match refusal.limit_name.as_deref().filter(|name| !name.is_empty()) {
-            Some("5 hour") => format!("OpenCode {plan} 5-hour limit reached"),
-            Some(name) => format!("OpenCode {plan} {name} limit reached"),
-            None => format!("OpenCode {plan} limit reached"),
+            Some("5 hour") => format!("ocx {plan} 5-hour limit reached"),
+            Some(name) => format!("ocx {plan} {name} limit reached"),
+            None => format!("ocx {plan} limit reached"),
         };
         return Some(LimitNotice {
             title,
@@ -393,16 +393,16 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
         return None;
     }
     let (title, text) = match refusal.reason.as_deref() {
-        Some("ended") => (format!("OpenCode {plan} has ended"), "Your sessions and settings are unchanged.".to_owned()),
+        Some("ended") => (format!("ocx {plan} has ended"), "Your sessions and settings are unchanged.".to_owned()),
         Some("paused") => match refusal.resumes_at {
             Some(at) => (
-                format!("OpenCode {plan} is paused until {}", Zone::Local.at(at as i64)?.month_day()),
+                format!("ocx {plan} is paused until {}", Zone::Local.at(at as i64)?.month_day()),
                 "It resumes on its own then.".to_owned(),
             ),
-            None => (format!("OpenCode {plan} is paused"), "It resumes on its own at the end of the pause.".to_owned()),
+            None => (format!("ocx {plan} is paused"), "It resumes on its own at the end of the pause.".to_owned()),
         },
         Some("lapsed") => (
-            format!("OpenCode {plan} is waiting for its renewal"),
+            format!("ocx {plan} is waiting for its renewal"),
             if refusal.action.as_ref().is_some_and(|action| action.kind == GoActionKind::Pay) {
                 format!("{plan} comes back as soon as next month is paid.")
             } else {
@@ -687,7 +687,7 @@ mod tests {
             r#"{"metadata":{"source":"go_balance","workspace":"wrk_1","action":{"kind":"add_balance","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&error, "", true).unwrap();
-        assert_eq!(notice.title, "OpenCode Go limit used up");
+        assert_eq!(notice.title, "ocx Go limit used up");
         assert_eq!(notice.body, "Your balance has run out. Switch to a free model with");
         assert_eq!(notice.links, [("Add balance:".to_owned(), "https://opencode.ai/console/wrk_1/go".to_owned())]);
         // The same body from a provider that is not OpenCode Console stays a plain error.
@@ -708,8 +708,8 @@ mod tests {
     #[test]
     fn a_go_active_refusal_names_the_model_switch() {
         let notice = go_notice(&refusal("provider.go-active", 429, ""), "", false).unwrap();
-        assert_eq!(notice.title, "OpenCode Go is active");
-        assert_eq!(notice.body, "Switch to an OpenCode Go model with");
+        assert_eq!(notice.title, "ocx Go is active");
+        assert_eq!(notice.body, "Switch to an ocx Go model with");
         assert!(notice.links.is_empty());
     }
 
@@ -721,7 +721,7 @@ mod tests {
             r#"{"metadata":{"workspace":"wrk_1","limitName":"weekly","product":"go-plus","action":{"kind":"extra_usage","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&limit, "Resets Jan 15, 8:00 PM. ", false).unwrap();
-        assert_eq!(notice.title, "OpenCode Go Plus weekly limit reached");
+        assert_eq!(notice.title, "ocx Go Plus weekly limit reached");
         assert_eq!(notice.body, "Resets Jan 15, 8:00 PM. Switch to a free model with");
 
         let ended = refusal(
@@ -730,7 +730,7 @@ mod tests {
             r#"{"metadata":{"reason":"ended","product":"go-plus","action":{"kind":"renew","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&ended, "", false).unwrap();
-        assert_eq!(notice.title, "OpenCode Go Plus has ended");
+        assert_eq!(notice.title, "ocx Go Plus has ended");
         assert_eq!(notice.links, [("Renew Go Plus:".to_owned(), "https://opencode.ai/console/wrk_1/go".to_owned())]);
     }
 

@@ -56,9 +56,9 @@ mod tests {
 
     #[test]
     fn config_directories_lists_config_then_each_ancestor() {
-        let directories = config_directories(Path::new("/home/u/.config/opencode"), Path::new("/home/u/project"));
+        let directories = config_directories(Path::new("/home/u/.config/ocx"), Path::new("/home/u/project"));
         let expected = [
-            "/home/u/.config/opencode",
+            "/home/u/.config/ocx",
             "/.opencode",
             "/home/.opencode",
             "/home/u/.opencode",

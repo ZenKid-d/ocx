@@ -231,7 +231,7 @@ pub fn render_stats(stats: &SessionStatsInfo, options: &RenderOptions, palette: 
     let empty = stats.sessions == 0 && stats.prompts == 0 && stats.steps == 0;
     let heading = format!(
         "{} {}",
-        style("opencode stats", &primary),
+        style("ocx stats", &primary),
         style(&format!("· {} · {}", options.label, options.scope), "2")
     );
     let mut lines: Vec<String> = if details {

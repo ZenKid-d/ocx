@@ -264,7 +264,7 @@ fn hides_onboarding_for_a_connected_integration_or_configured_provider() {
     );
     let keyless = render(
         json!([]),
-        json!([{ "id": "opencode", "name": "OpenCode", "activation": "auto", "package": "opencode" }]),
+        json!([{ "id": "opencode", "name": "ocx", "activation": "auto", "package": "opencode" }]),
         json!([support::model("opencode", "free", "Free Model")]),
     );
     assert!(!connected.contains("Getting started"), "{connected}");

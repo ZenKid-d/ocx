@@ -51,7 +51,7 @@ const world = [
       namespace("session", [pinned("opencode.session.move", "Move a session.")]),
       namespace("worktree", [tool("list", "List worktrees.")], "Worktree tools."),
     ],
-    "Manage OpenCode.",
+    "Manage ocx.",
   ),
   namespace("github", [tool("get_issue", "Get an issue."), tool("list_prs", "List pull requests.")]),
   namespace("browser", [], "Drive the desktop browser."),
@@ -74,7 +74,7 @@ describe("CodeModeCatalog.build", () => {
         "",
         "A namespace is not a tool. Call `search({ namespace })` to find its tools.",
         "- github",
-        "- opencode // Manage OpenCode. (more: search)",
+        "- opencode // Manage ocx. (more: search)",
         "  - tools.opencode.session.move({",
         "    id: string,",
         "  }): Promise<string> // Move a session.",
@@ -165,7 +165,7 @@ describe("CodeModeCatalog.build", () => {
         { name: "github", tools: ["github.a", "github.b"], entries: [] },
         {
           name: "opencode",
-          description: "Manage OpenCode.",
+          description: "Manage ocx.",
           tools: ["opencode.models", "opencode.session_create"],
           entries: [
             {
@@ -196,7 +196,7 @@ describe("CodeModeCatalog.build", () => {
         "",
         "A namespace is not a tool. Call `search({ namespace })` to find its tools.",
         "- github",
-        "- opencode // Manage OpenCode. (more: search)",
+        "- opencode // Manage ocx. (more: search)",
         "  - tools.opencode.session_create({",
         "    id: string,",
         "  }) // Create.",
@@ -224,7 +224,7 @@ describe("CodeModeInstructions.update", () => {
           namespace("session", [pinned("opencode.session.move", "Move a session.")]),
           namespace("worktree", [tool("list", "List worktrees.")], "Worktree tools."),
         ],
-        "Manage OpenCode.",
+        "Manage ocx.",
       ),
       namespace("linear", [tool("issue", "Get an issue.")]),
       tool("cd", "Change directory. It loads AGENTS.md."),
@@ -239,7 +239,7 @@ describe("CodeModeInstructions.update", () => {
           "  id: string,",
           "}): Promise<string> // List models.",
         ].join("\n"),
-        "Added or updated namespaces (replaces any earlier entry):\n- linear\n- opencode // Manage OpenCode.",
+        "Added or updated namespaces (replaces any earlier entry):\n- linear\n- opencode // Manage ocx.",
         "Other tools (look up the signature with `search(...)` before calling):\n- tools.cd // Change directory.\n- tools.generate_image // Generate or edit an image.",
       ].join("\n\n"),
     )
@@ -316,7 +316,7 @@ describe("CodeModeInstructions.update", () => {
           pinned("opencode.models", "List models."),
           namespace("session", [pinned("opencode.session.move", "Move a session.")], description),
         ],
-        "Manage OpenCode.",
+        "Manage ocx.",
       ),
     ]
     expect(update(session("Sessions."), session())).toBe(
@@ -504,7 +504,7 @@ test("catalog updates match a fresh catalog", () => {
         [
           "opencode",
           {
-            description: "Manage OpenCode.",
+            description: "Manage ocx.",
             tools: new Map([["session_create", { version: 0, pinned: true, description: "Create a session." }]]),
             nested: new Map(),
           },

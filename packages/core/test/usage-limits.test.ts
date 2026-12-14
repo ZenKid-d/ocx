@@ -249,7 +249,7 @@ it.effect("has no Go allowance or budgets to show where Console refuses them", (
   }),
 )
 
-it.effect("has nothing to show for a location that isn't signed in to OpenCode Console", () =>
+it.effect("has nothing to show for a location that isn't signed in to ocx Console", () =>
   Effect.gen(function* () {
     expect(yield* read(undefined, () => Response.json([budget]))).toBeUndefined()
   }),

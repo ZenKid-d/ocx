@@ -66,7 +66,7 @@ describe("toSessionError", () => {
       }),
     )
     expect(toSessionError(selfSigned).message).toContain("NODE_EXTRA_CA_CERTS")
-    expect(toSessionError(selfSigned).message).toContain("opencode service restart")
+    expect(toSessionError(selfSigned).message).toContain("ocx service restart")
     expect(
       toSessionError(
         llm(
@@ -77,7 +77,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).toContain("opencode service restart")
+    ).toContain("ocx service restart")
     expect(
       toSessionError(
         llm(
@@ -89,7 +89,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).not.toContain("opencode service restart")
+    ).not.toContain("ocx service restart")
   })
 
   test("separates the free and Go usage limits from paid rate limits, credit limits, and other providers' 429s", async () => {
@@ -105,7 +105,7 @@ describe("toSessionError", () => {
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
       message:
-        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "Free usage limit reached. Connect a provider or subscribe to ocx Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -116,7 +116,7 @@ describe("toSessionError", () => {
       error: {
         type: "FreeLimitGoActiveError",
         message:
-          "Free usage limit reached. This workspace has OpenCode Go: switch to an OpenCode Go model to keep going.",
+          "Free usage limit reached. This workspace has ocx Go: switch to an ocx Go model to keep going.",
       },
       metadata: { workspace: "wrk_go_active", reason: "go_active" },
     }
@@ -128,7 +128,7 @@ describe("toSessionError", () => {
     expect(goActive.isRetryable).toBe(false)
     expect(toSessionError(goActive)).toEqual({
       type: "provider.go-active",
-      message: "OpenCode Go is active. Switch to an OpenCode Go model to keep going.",
+      message: "ocx Go is active. Switch to an ocx Go model to keep going.",
       status: 429,
       response: { body: JSON.stringify(goActiveBody) },
       retryAfterMs: 3_600_000,
@@ -152,7 +152,7 @@ describe("toSessionError", () => {
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+        "ocx Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in ocx Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -179,7 +179,7 @@ describe("toSessionError", () => {
     expect(toSessionError(other)).toMatchObject({ type: "provider.rate-limit", retryAfterMs: 10_000 })
   })
 
-  test("types OpenCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
+  test("types ocx Go's refusals for its subscription's standing apart from bad credentials", async () => {
     const refuse = async (body: unknown) =>
       toSessionError(
         await Effect.runPromise(
@@ -191,7 +191,7 @@ describe("toSessionError", () => {
       reason: "ended",
       action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
     }
-    const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
+    const message = "An active ocx Go subscription is required to use ocx Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
     expect(await refuse(openai)).toEqual({
       type: "provider.go-access",

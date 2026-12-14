@@ -787,8 +787,8 @@ impl Server {
             "model": { "providerID": "provider-0", "id": "model-0-0" },
         });
         let integration = json!([{
-            "id": "opencode", "name": "OpenCode Console",
-            "methods": [{ "id": "device", "type": "oauth", "label": "Sign in with OpenCode" }],
+            "id": "opencode", "name": "ocx Console",
+            "methods": [{ "id": "device", "type": "oauth", "label": "Sign in with ocx" }],
             "connections": [{ "type": "credential", "id": "cred_1", "label": "Acme", "method": "oauth" }],
         }]);
         let mut server = Self::default();

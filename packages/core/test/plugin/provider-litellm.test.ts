@@ -155,7 +155,7 @@ const discoveredModel = (id: string) =>
     return yield* eventually(models.get(providerID, Model.ID.make(id)), (model) => model !== undefined)
   })
 
-// The browser: it follows the proxy's redirect back to OpenCode's loopback callback.
+// The browser: it follows the proxy's redirect back to ocx's loopback callback.
 const signIn = Effect.gen(function* () {
   const integrations = yield* Integration.Service
   const attempt = yield* integrations.oauth.connect({ integrationID, methodID })
@@ -166,7 +166,7 @@ const signIn = Effect.gen(function* () {
   )
 })
 
-// Moves the stored sign-in to within the five minutes before expiry in which OpenCode renews it.
+// Moves the stored sign-in to within the five minutes before expiry in which ocx renews it.
 const expireSoon = Effect.gen(function* () {
   const credentials = yield* Credential.Service
   const [stored] = yield* credentials.list(integrationID)

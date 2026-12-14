@@ -269,7 +269,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>, offer: Offer) -> View {
         .fg(theme.text.muted)
         .bg(text_bg)
         .wrap(WrapMode::Word);
-    let pitch = Text::new(app, "OpenCode Go gives you reliable access to the best open-source models for $10/month.")
+    let pitch = Text::new(app, "ocx Go gives you reliable access to the best open-source models for $10/month.")
         .fg(theme.text.muted)
         .bg(text_bg)
         .wrap(WrapMode::Word);
@@ -590,7 +590,7 @@ impl Connect {
                 }
                 if announce {
                     let name =
-                        state.local.integration("opencode").map_or("OpenCode Console".to_owned(), |item| item.name);
+                        state.local.integration("opencode").map_or("ocx Console".to_owned(), |item| item.name);
                     state.local.toasts.show(ToastOptions::new(Variant::Success, format!("Connected {name}")));
                 }
                 state.finish();

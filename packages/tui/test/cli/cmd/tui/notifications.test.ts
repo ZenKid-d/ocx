@@ -183,7 +183,7 @@ describe("internal notifications TUI plugin", () => {
       type: "session.execution.failed",
       data: {
         sessionID: "session",
-        error: { type: "provider.go-limit", message: "OpenCode Go usage limit reached." },
+        error: { type: "provider.go-limit", message: "ocx Go usage limit reached." },
       },
     } as OpenCodeEvent)
     expect(harness.toasts).toHaveLength(2)
@@ -196,7 +196,7 @@ describe("internal notifications TUI plugin", () => {
       type: "session.execution.failed",
       data: {
         sessionID: "session",
-        error: { type: "provider.go-access", message: "OpenCode Go has ended." },
+        error: { type: "provider.go-access", message: "ocx Go has ended." },
       },
     } as OpenCodeEvent)
     expect(harness.toasts).toHaveLength(2)

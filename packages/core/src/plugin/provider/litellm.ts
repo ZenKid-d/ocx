@@ -552,7 +552,7 @@ function signIn(http: HttpClient.HttpClient, app: App.Info, root: string | undef
         code_challenge_method: "S256",
         resource: contract.resource,
       }).toString()}`,
-      instructions: "Sign in to LiteLLM in your browser and approve OpenCode. This window will close automatically.",
+      instructions: "Sign in to LiteLLM in your browser and approve ocx. This window will close automatically.",
       callback: Effect.gen(function* () {
         const received = yield* Deferred.await(callback)
         const respond = (error?: string) => OauthLoopback.answer(received.response, "LiteLLM", error)
@@ -767,7 +767,7 @@ function least(values: readonly (number | null | undefined)[]) {
   return known.length === 0 ? undefined : Math.floor(Math.min(...known))
 }
 
-// LiteLLM prices per token; OpenCode per million. Rounding drops the float noise of the conversion.
+// LiteLLM prices per token; ocx per million. Rounding drops the float noise of the conversion.
 function price(perToken: number) {
   return Money.USDPerMillionTokens.make(Math.round(perToken * 1e12) / 1e6)
 }

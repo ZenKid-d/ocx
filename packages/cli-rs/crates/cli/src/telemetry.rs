@@ -385,7 +385,7 @@ pub fn resource(client: &str, version: &str, channel: &str, run: &str, var: impl
     }
     let lookup = |key: &str| attributes.iter().find(|(k, _)| k == key).map(|(_, value)| value.clone());
     let service_name =
-        var("OTEL_SERVICE_NAME").or_else(|| lookup("service.name")).unwrap_or_else(|| "opencode".to_owned());
+        var("OTEL_SERVICE_NAME").or_else(|| lookup("service.name")).unwrap_or_else(|| "ocx".to_owned());
     let service_version =
         var("OTEL_SERVICE_VERSION").or_else(|| lookup("service.version")).unwrap_or_else(|| version.to_owned());
     let mut list: Vec<Value> = attributes
@@ -466,7 +466,7 @@ pub fn logs_body(resource: &Value, records: Vec<Value>) -> Value {
                 .find(|entry| entry["key"] == "service.name")
                 .and_then(|entry| entry["value"]["stringValue"].as_str())
         })
-        .unwrap_or("opencode")
+        .unwrap_or("ocx")
         .to_owned();
     json!({ "resourceLogs": [{
         "resource": resource,
@@ -779,7 +779,7 @@ mod tests {
             ] } })
         );
         let body = logs_body(&resource("c", "v", "local", "r", |_| None), vec![record]);
-        assert_eq!(body["resourceLogs"][0]["scopeLogs"][0]["scope"]["name"], "opencode");
+        assert_eq!(body["resourceLogs"][0]["scopeLogs"][0]["scope"]["name"], "ocx");
     }
 
     #[test]

@@ -9,7 +9,7 @@ test.skipIf(process.platform === "win32")(
         process.execPath,
         "-e",
         `
-    import { ProcessSignal } from ${JSON.stringify(new URL("./process-signal.ts", import.meta.url).pathname)};
+    import { ProcessSignal } from ${JSON.stringify(decodeURIComponent(new URL("./process-signal.ts", import.meta.url).pathname))};
     let ignored = 0;
     ProcessSignal.install("SIGUSR2", () => {
       console.log("ignored");

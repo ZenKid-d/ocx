@@ -17,7 +17,7 @@ const cases = [
   ["interactions", provider.model("gemini-3.5-flash-lite", { api: "interactions" })],
 ] as const
 
-describe("OpenCode recorded", () => {
+describe("ocx recorded", () => {
   for (const [api, model] of cases) {
     recorded.effect.with(`answers over ${api}`, { protocol: api, metadata: { model: model.id } }, () =>
       Effect.gen(function* () {

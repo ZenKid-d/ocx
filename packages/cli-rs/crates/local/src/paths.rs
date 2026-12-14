@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use opencode_util::path::Flavor;
 
 /// The application directory name under each XDG root.
-pub const APP: &str = "opencode";
+pub const APP: &str = "ocx";
 
 /// The global paths of the TypeScript `Global.Service`.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -151,14 +151,14 @@ mod tests {
     #[test]
     fn defaults_follow_home() {
         let p = paths(&[("HOME", "/h")]);
-        assert_eq!(p.data, PathBuf::from("/h/.local/share/opencode"));
-        assert_eq!(p.cache, PathBuf::from("/h/.cache/opencode"));
-        assert_eq!(p.config, PathBuf::from("/h/.config/opencode"));
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
-        assert_eq!(p.bin, PathBuf::from("/h/.cache/opencode/bin"));
-        assert_eq!(p.log, PathBuf::from("/h/.local/share/opencode/log"));
-        assert_eq!(p.repos, PathBuf::from("/h/.local/share/opencode/repos"));
-        assert_eq!(p.locks(), PathBuf::from("/h/.local/state/opencode/locks"));
+        assert_eq!(p.data, PathBuf::from("/h/.local/share/ocx"));
+        assert_eq!(p.cache, PathBuf::from("/h/.cache/ocx"));
+        assert_eq!(p.config, PathBuf::from("/h/.config/ocx"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/ocx"));
+        assert_eq!(p.bin, PathBuf::from("/h/.cache/ocx/bin"));
+        assert_eq!(p.log, PathBuf::from("/h/.local/share/ocx/log"));
+        assert_eq!(p.repos, PathBuf::from("/h/.local/share/ocx/repos"));
+        assert_eq!(p.locks(), PathBuf::from("/h/.local/state/ocx/locks"));
         assert_eq!(p.home, PathBuf::from("/h"));
     }
 
@@ -185,7 +185,7 @@ mod tests {
         assert_eq!(p.cache, PathBuf::from("/c/opencode"));
         assert_eq!(p.config, PathBuf::from("/custom"));
         // An empty XDG value is unset.
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/ocx"));
         assert_eq!(p.home, PathBuf::from("/t"));
         assert_eq!(p.tmp, PathBuf::from(expected_tmp));
     }
@@ -230,10 +230,10 @@ mod tests {
             ("XDG_CONFIG_HOME", ""),
             ("XDG_STATE_HOME", ""),
         ]);
-        assert_eq!(p.data, PathBuf::from("/h/.local/share/opencode"));
-        assert_eq!(p.cache, PathBuf::from("/h/.cache/opencode"));
-        assert_eq!(p.config, PathBuf::from("/h/.config/opencode"));
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
+        assert_eq!(p.data, PathBuf::from("/h/.local/share/ocx"));
+        assert_eq!(p.cache, PathBuf::from("/h/.cache/ocx"));
+        assert_eq!(p.config, PathBuf::from("/h/.config/ocx"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/ocx"));
     }
 
     #[test]

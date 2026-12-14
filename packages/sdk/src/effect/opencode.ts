@@ -55,7 +55,7 @@ export const create: {
   ): Effect.Effect<Interface, Config.ConfigError | Error, Scope.Scope | R>
 } = EffectSdk.create
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/sdk/OpenCode") {}
+export class Service extends Context.Service<Service, Interface>()("@opencode/sdk/ocx") {}
 
 export const layer = <R = never>(
   options: CreateOptions<R> = {},

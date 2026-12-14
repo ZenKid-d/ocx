@@ -119,7 +119,7 @@ mod tests {
     use super::*;
 
     fn script(dir: &Path, body: &str) -> TsCommand {
-        let path = dir.join("opencode");
+        let path = dir.join("ocx");
         crate::ts_command::write_script(&path, &format!("#!/bin/sh\n{body}\n"));
         TsCommand::new(path)
     }

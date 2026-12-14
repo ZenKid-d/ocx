@@ -381,14 +381,14 @@ mod tests {
         // The TS binary is reached through a symlink, as `~/.local/bin/opencode` may be.
         let ts = dir.path().join("ts-real");
         std::fs::write(&ts, "").unwrap();
-        std::os::unix::fs::symlink(&ts, dir.path().join("opencode")).unwrap();
+        std::os::unix::fs::symlink(&ts, dir.path().join("ocx")).unwrap();
         register(&paths, "service-v2.json", 1001, 0);
         register(&paths, "service-oc-next.json", 2002, 100);
         register(&paths, "service-oc-old.json", 2003, 200);
         let live = server([ready(1001), ready(2002), ready(2003)]);
         let real = std::fs::canonicalize(&ts).unwrap();
         let lookup = move |pid| (pid >= 2000).then(|| real.clone());
-        let owner = Owner::with_lookup(TsCommand::new(dir.path().join("opencode")), lookup);
+        let owner = Owner::with_lookup(TsCommand::new(dir.path().join("ocx")), lookup);
         let found = discover_with(&live, &paths, None, &owner).await.unwrap();
         assert_eq!(found.channel, "oc-next");
         // A preferred channel still wins over the TS binary's service.

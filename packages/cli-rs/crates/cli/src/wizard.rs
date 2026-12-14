@@ -314,9 +314,9 @@ mod tests {
     #[test]
     fn long_commands_wrap_at_88_columns() {
         let line: Vec<String> =
-            std::iter::once("opencode".to_string()).chain((0..12).map(|index| format!("--flag-{index:02}"))).collect();
+            std::iter::once("ocx".to_string()).chain((0..12).map(|index| format!("--flag-{index:02}"))).collect();
         let lines = wrap_command(&line);
-        assert_eq!(lines[0], "  $ opencode --flag-00 --flag-01 --flag-02 --flag-03 --flag-04 --flag-05 --flag-06 \\");
+        assert_eq!(lines[0], "  $ ocx --flag-00 --flag-01 --flag-02 --flag-03 --flag-04 --flag-05 --flag-06 \\");
         assert_eq!(lines[1], "    --flag-07 --flag-08 --flag-09 --flag-10 --flag-11");
     }
 

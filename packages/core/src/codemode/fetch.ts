@@ -118,7 +118,7 @@ const fetchOpencode = (url: string, init: Init) =>
     // too, and saving approval saves what the shell tool saves for it.
     yield* ask(permission, url, {
       action: "shell",
-      resources: [`opencode api ${method.toLowerCase()} ${path}`],
+      resources: [`ocx api ${method.toLowerCase()} ${path}`],
       save: ["opencode *"],
       metadata: display([url, init]),
       ...Permission.invocation(execution),

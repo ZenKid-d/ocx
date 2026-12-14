@@ -210,8 +210,8 @@ export const GoogleAIPlanPlugin = define({
         const copy = status === 429 ? describeLimit(message, violations, wait) : describe(status, message, text)
         if (!copy) return
         yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-        // 402 is a quota error, which OpenCode shows once and doesn't retry. A per-minute 429 keeps its headers, so
-        // OpenCode waits Retry-After and retries.
+        // 402 is a quota error, which ocx shows once and doesn't retry. A per-minute 429 keeps its headers, so
+        // ocx waits Retry-After and retries.
         const keep = copy === burst
         const headers = keep ? new Headers(event.response.headers) : undefined
         // Google's guidance: without a Retry-After, wait 15 seconds (or the time the message gives).

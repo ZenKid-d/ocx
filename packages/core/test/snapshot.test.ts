@@ -81,16 +81,16 @@ describe.concurrent("Snapshot", () => {
   )
 
   testEffect(Layer.empty).live(
-    "doesn't snapshot a home folder, or a folder that holds OpenCode's data, as a Git worktree",
+    "doesn't snapshot a home folder, or a folder that holds ocx's data, as a Git worktree",
     () =>
       withTempDir((tmp) =>
         Effect.gen(function* () {
           const home = path.join(tmp.path, "home")
           const data = path.join(tmp.path, "data")
           const plain = path.join(tmp.path, "plain")
-          // A project that holds the data folder, as a home folder holds ~/.local/share/opencode.
+          // A project that holds the data folder, as a home folder holds ~/.local/share/ocx.
           const holder = path.join(tmp.path, "holder")
-          const held = path.join(holder, ".local", "share", "opencode")
+          const held = path.join(holder, ".local", "share", "ocx")
           yield* Effect.promise(async () => {
             for (const directory of [home, plain, holder]) {
               await fs.mkdir(directory, { recursive: true })

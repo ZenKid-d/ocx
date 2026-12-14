@@ -53,7 +53,7 @@ function file(part: LanguageModelV3FilePart): ContentBlock {
     if (part.data instanceof URL) return { type: "image", source: { type: "url", url: part.data.href } }
     return { type: "image", source: { type: "base64", media_type: type, data: base64(part.data) } }
   }
-  // Throwing here would fail every later turn too, because the file stays in OpenCode's history.
+  // Throwing here would fail every later turn too, because the file stays in ocx's history.
   const name = part.filename ? `${part.filename} (${type})` : type
   return { type: "text", text: `[${name} was left out: Claude Code cannot read this file type.]` }
 }

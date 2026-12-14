@@ -166,7 +166,7 @@ test.each(["entry", "exit"])("%s commits one scrollback snapshot without reflow 
 test.each(
   [
     { width: 16, showSession: true },
-    { width: 56, showSession: true },
+    { width: 50, showSession: true },
     { width: 80, showSession: true },
     { width: 80, showSession: false },
   ].flatMap((size) => [false, true].map((mono) => ({ ...size, mono }))),
@@ -175,9 +175,9 @@ test.each(
     exitSplash({ ...input, title: "Review mini layout", session_id: sessionID, theme }),
     input.width,
   )
-  const command = `opencode mini -s ${sessionID}`
+  const command = `ocx mini -s ${sessionID}`
   const commandRows =
-    input.width >= 80 ? [result.rows[2].slice(result.rows[2].indexOf("opencode"))] : result.rows.slice(1)
+    input.width >= 80 ? [result.rows[2].slice(result.rows[2].indexOf("ocx"))] : result.rows.slice(1)
   const reconstructed = commandRows
     .map((row, index) => (index < commandRows.length - 1 ? row.padEnd(input.width) : row))
     .join("")
@@ -191,6 +191,6 @@ test.each(
     expect(result.rows).toHaveLength(1 + Math.ceil(command.length / input.width))
   }
   if (input.mono) expect(result.rows.join("")).not.toMatch(/[^\x20-\x7e]/)
-  expect(result.spans.find((span) => span.text.includes("opencode"))?.fg.intent).toBe("default")
-  expect(result.spans.find((span) => span.text.includes("opencode"))?.fg.toInts()).toEqual(theme.right.toInts())
+  expect(result.spans.find((span) => span.text.includes("ocx"))?.fg.intent).toBe("default")
+  expect(result.spans.find((span) => span.text.includes("ocx"))?.fg.toInts()).toEqual(theme.right.toInts())
 })

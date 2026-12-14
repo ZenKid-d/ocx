@@ -10,7 +10,7 @@ import { dynamicResponse, observe, type Call } from "../lib/http.js"
 const provider = opencode({ apiKey: "opencode-key" })
 const text = (model: ReturnType<typeof provider.model>) => ai.generate({ model, prompt: "Say hello." })
 
-describe("OpenCode", () => {
+describe("ocx", () => {
   test("a bundled model gets its models.dev definition unless the caller defines it", () => {
     const bundled = provider.model("claude-opus-5-5")
     expect(bundled.api.name).toBe("messages")

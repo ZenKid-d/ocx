@@ -13,13 +13,13 @@ diagnostics plus the context needed to reproduce and resolve it.
 ## Workflow
 
 1. Check that it is a bug. Read the documentation page for the area at
-   <https://opencode.ai/docs/>. If OpenCode works as documented, tell the user
+   <https://opencode.ai/docs/>. If ocx works as documented, tell the user
    instead of filing an issue.
 2. Search for an existing issue with
    `gh issue list --repo anomalyco/opencode --state all --search "<keywords>"`.
    If one matches, give the user its URL and offer to add their details there
    instead of opening a new one.
-3. Collect the standard diagnostics below. Compare the opencode version with the
+3. Collect the standard diagnostics below. Compare the ocx version with the
    latest release (`gh release view --repo anomalyco/opencode --json tagName`).
    If the user is behind, ask them to update and check whether it still happens.
 4. Ask only for missing details that are necessary to reproduce or understand
@@ -39,9 +39,9 @@ that the user says differ, for example when the bug is in another install.
 
 Collect these values when possible:
 
-- opencode version: run `opencode --version`.
-- Client: the TUI, the desktop app, `opencode run`, the web app, or a server
-  started with `opencode serve`.
+- ocx version: run `ocx --version`.
+- Client: the TUI, the desktop app, `ocx run`, the web app, or a server
+  started with `ocx serve`.
 - Model and provider: the provider and model ID in use when the problem
   happened, if the problem involves a model.
 - Operating system: run `uname -a` on Unix-like systems, or `ver` on Windows.
@@ -51,8 +51,8 @@ Collect these values when possible:
   Windows when relevant.
 - Install/channel context: include whether this appears to be local, dev, beta,
   or release if the version output or environment reveals it.
-- Active plugins: the snapshot lists plugins from opencode config only. Also
-  check `plugins` in `~/.config/opencode/cli.json` for terminal plugins, and
+- Active plugins: the snapshot lists plugins from ocx config only. Also
+  check `plugins` in `~/.config/ocx/cli.json` for terminal plugins, and
   local plugin files under `.opencode/plugin/` or `.opencode/plugins/`. Record
   plugin names and versions, and note if plugin status could not be determined.
 
@@ -61,7 +61,7 @@ guessing.
 
 ## Logs
 
-OpenCode writes logs to `opencode.log` in the log directory named in the
+ocx writes logs to `ocx.log` in the log directory named in the
 snapshot, or `opencode-<channel>.log` for builds run from source. Find the
 lines around the failure, such as the error and the few lines before it, and
 include only those, at most about 40 lines. Never attach a whole log file.
@@ -98,7 +98,7 @@ otherwise:
 
 ## Environment
 
-- opencode version: <!-- value or Unavailable: reason -->
+- ocx version: <!-- value or Unavailable: reason -->
 - Client: <!-- TUI, desktop, run, web, or serve -->
 - Model and provider: <!-- provider/model, or Not relevant -->
 - OS: <!-- value or Unavailable: reason -->

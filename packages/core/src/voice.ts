@@ -267,7 +267,7 @@ export const node = makeLocationNode({
   deps: [Integration.node, Model.node, ModelsDev.node, aiHttpClient],
 })
 
-/** OpenCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
+/** ocx hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
 const openCodeLive = { provider: "opencode" } as const
 
 const configuredBaseURL = (model: Model.Info | undefined) => {
@@ -306,8 +306,8 @@ const resolveAccess = Effect.fnUntraced(function* (
 })
 
 /**
- * What a credential starts a session with: a provider's API key on its own or configured API, or an OpenCode Console
- * API key or account sign-in on OpenCode's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
+ * What a credential starts a session with: a provider's API key on its own or configured API, or an ocx Console
+ * API key or account sign-in on ocx's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
  */
 const sessionAccess = (
   provider: string,
@@ -339,7 +339,7 @@ const sessionAccess = (
 }
 
 const missingLiveKeyMessage =
-  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an OpenCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
+  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an ocx Console connection on the server. ChatGPT sign-in can't start voice sessions."
 
 const missingKeyMessage = {
   openai:

@@ -10,7 +10,7 @@ use opencode_store::target::{Prepared, TargetInput, resolve_session_target};
 use opencode_store::{Data, Options};
 
 fn command(args: &[&str]) -> String {
-    let output = std::process::Command::new("opencode").args(args).output().expect("opencode runs");
+    let output = std::process::Command::new("ocx").args(args).output().expect("ocx runs");
     assert!(output.status.success(), "opencode {args:?} failed");
     String::from_utf8(output.stdout).unwrap().trim().to_owned()
 }

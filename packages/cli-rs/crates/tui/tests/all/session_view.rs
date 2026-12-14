@@ -47,7 +47,7 @@ fn location_routes(directory: &str, query: Option<&str>, spent: f64) -> Vec<Memo
         "limit": { "context": 200000, "output": 32000 }, "time": { "released": 0 }, "variants": [],
     });
     let provider = json!({
-        "id": "opencode", "name": "OpenCode", "integrationID": "opencode", "activation": "auto",
+        "id": "opencode", "name": "ocx", "integrationID": "opencode", "activation": "auto",
         "package": "@ai-sdk/test",
     });
     let agent = json!({

@@ -209,7 +209,7 @@ it.effect("uses the first key or env connection Integration lists and never a Ch
 )
 
 it.effect(
-  "starts GPT-Live on OpenCode's hosted endpoint with an OpenCode Console connection only without an OpenAI key",
+  "starts GPT-Live on ocx's hosted endpoint with an ocx Console connection only without an OpenAI key",
   () =>
     Effect.gen(function* () {
       const requests: HttpClientRequest.HttpClientRequest[] = []
@@ -600,7 +600,7 @@ it.effect("forwards configured baseURL and headers for built-in voice providers"
   }),
 )
 
-it.effect("does not let a local OpenAI key shadow OpenCode Console realtime models", () =>
+it.effect("does not let a local OpenAI key shadow ocx Console realtime models", () =>
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
     const consoleLive: Model.Info = {

@@ -354,7 +354,7 @@ describe("integration policy", () => {
         execute: () => Effect.succeed([]),
       })
       yield* catalog.transform((catalog) => {
-        // The signed-out free tier enables OpenCode without any connection.
+        // The signed-out free tier enables ocx without any connection.
         catalog.update(Provider.ID.opencode, (provider) => {
           provider.activation = "enabled"
         })

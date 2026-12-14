@@ -117,7 +117,7 @@ async function install() {
 
 /** The zip, from the cache or the release, checked against the table. */
 async function download() {
-  const cache = path.join(process.env.XDG_CACHE_HOME || path.join(homedir(), ".cache"), "opencode", "opentui-native")
+  const cache = path.join(process.env.XDG_CACHE_HOME || path.join(homedir(), ".cache"), "ocx", "opentui-native")
   const cached = Bun.file(path.join(cache, zip))
   if ((await cached.exists()) && digest(await cached.bytes()) === sha256) return cached.bytes()
   const url = `https://github.com/anomalyco/opentui/releases/download/${tag}/${zip}`

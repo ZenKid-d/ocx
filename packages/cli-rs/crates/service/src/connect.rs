@@ -499,7 +499,7 @@ mod tests {
         // A release's server has its own version: only an older one is worth a warning.
         std::fs::write(dir.path().join("opencode.version"), "2.4.5\n").unwrap();
         let release =
-            Env { ts_bin: Some(dir.path().join("opencode").to_string_lossy().into_owned()), ..Env::default() };
+            Env { ts_bin: Some(dir.path().join("ocx").to_string_lossy().into_owned()), ..Env::default() };
         for (version, warns) in [("2.4.4", true), ("2.4.5", false), ("2.5.0", false), ("0.0.0-dev-1413", false)] {
             assert_eq!(mismatch(&release, &endpoint, version, &options(None)).is_some(), warns, "{version}");
         }
@@ -530,7 +530,7 @@ mod tests {
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
         std::fs::write(&exe, "MZ").unwrap();
         std::fs::write(
-            prefix.join("opencode"),
+            prefix.join("ocx"),
             "#!/bin/sh\nexec \"$basedir/node_modules/@opencode/cli/bin/opencode.exe\" \"$@\"\n",
         )
         .unwrap();
@@ -596,7 +596,7 @@ mod tests {
         assert_eq!(
             message(result),
             format!(
-                "Background service at http://127.0.0.1:4097 (pid {pid}) is not responding. Stop it with `opencode service stop`, or pass --server."
+                "Background service at http://127.0.0.1:4097 (pid {pid}) is not responding. Stop it with `ocx service stop`, or pass --server."
             )
         );
         assert!(kept);

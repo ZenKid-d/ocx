@@ -1017,7 +1017,7 @@ mod tests {
         let cases = [
             ("nothing listed", vec![], vec![], vec![], false),
             (
-                "only OpenCode's keyless models",
+                "only ocx's keyless models",
                 vec![integration(json!([]))],
                 providers.clone(),
                 vec![opencode.clone()],

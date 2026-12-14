@@ -691,8 +691,8 @@ fn lists_every_provider_of_the_integration_just_connected() {
                 dir,
                 json!([{
                     "id": "opencode",
-                    "name": "OpenCode",
-                    "methods": [{ "type": "oauth", "id": "oauth", "label": "OpenCode account" }],
+                    "name": "ocx",
+                    "methods": [{ "type": "oauth", "id": "oauth", "label": "ocx account" }],
                     "connections": [{ "type": "credential", "id": "cred_1", "label": "Personal", "method": "oauth" }],
                 }]),
             ),
@@ -703,11 +703,11 @@ fn lists_every_provider_of_the_integration_just_connected() {
                 dir,
                 json!([
                     {
-                        "id": "opencode", "name": "Personal / OpenCode", "integrationID": "opencode",
+                        "id": "opencode", "name": "Personal / ocx", "integrationID": "opencode",
                         "activation": "enabled", "package": "opencode",
                     },
                     {
-                        "id": "opencode-go", "name": "OpenCode Go", "integrationID": "opencode",
+                        "id": "opencode-go", "name": "ocx Go", "integrationID": "opencode",
                         "activation": "enabled", "package": "opencode",
                     },
                     { "id": "ollama", "name": "Ollama", "activation": "enabled", "package": "openai-compatible" },
@@ -772,7 +772,7 @@ fn lists_models_of_a_provider_declared_only_in_config() {
             support::list(
                 dir,
                 json!([
-                    { "id": "opencode", "name": "OpenCode", "activation": "auto", "package": "opencode" },
+                    { "id": "opencode", "name": "ocx", "activation": "auto", "package": "opencode" },
                     { "id": "ollama", "name": "Ollama", "activation": "enabled", "package": "openai-compatible" },
                 ]),
             ),
@@ -823,7 +823,7 @@ fn search_ties_keep_the_servers_newest_first_order() {
 
 #[test]
 fn free_model_search_ties_keep_the_servers_order() {
-    let provider = json!({ "id": "opencode", "name": "OpenCode", "activation": "auto", "package": "opencode" });
+    let provider = json!({ "id": "opencode", "name": "ocx", "activation": "auto", "package": "opencode" });
     let free = json!({ "cost": [{ "input": 0, "output": 0, "cache": { "read": 0, "write": 0 } }] });
     let models = ["Pickle 3", "Pickle 2", "Pickle 1", "Grok"]
         .map(|name| support::merge(support::model("opencode", name, name), free.clone()));
@@ -979,7 +979,7 @@ fn models_of(models: &Value) -> Vec<Model> {
 /// family, so a model's versions are those whose titles differ only in their version numbers.
 fn corpus_catalog() -> (Value, Value) {
     const PROVIDERS: &[(&str, &str)] = &[
-        ("opencode", "OpenCode"),
+        ("opencode", "ocx"),
         ("openai", "OpenAI"),
         ("anthropic", "Anthropic"),
         ("github-copilot", "GitHub Copilot"),
@@ -1075,7 +1075,7 @@ fn opens_the_free_models_list_without_a_connection_or_a_configured_provider() {
             200,
             support::list(
                 dir,
-                json!([{ "id": "opencode", "name": "OpenCode", "activation": "auto", "package": "opencode" }]),
+                json!([{ "id": "opencode", "name": "ocx", "activation": "auto", "package": "opencode" }]),
             ),
         ),
         ("GET", "/api/model") => (200, support::list(dir, json!([free.clone()]))),

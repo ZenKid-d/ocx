@@ -101,7 +101,7 @@ contract = "2.0"
 description = "A command in the palette, and a line in the home footer that runs it"
 ```
 
-Copy the directory to `~/.config/opencode/plugins/hello/`. There is no build, and the files run on every platform.
+Copy the directory to `~/.config/ocx/plugins/hello/`. There is no build, and the files run on every platform.
 [Script plugins](#script-plugins) has the language, modules, types and errors.
 
 ### TypeScript
@@ -142,7 +142,7 @@ export default Plugin.define({
 })
 ```
 
-Copy the file to `~/.config/opencode/plugins/hello/tui.tsx`, or publish it to npm and run
+Copy the file to `~/.config/ocx/plugins/hello/tui.tsx`, or publish it to npm and run
 `opencode-native plugin add <name>`. It needs Bun ([TypeScript plugins](#typescript-plugins)).
 
 ### Examples
@@ -517,7 +517,7 @@ allocation went past its 32 MiB script heap cap`), and host-side crossing refusa
 
 In the places the TypeScript client looks, in this order:
 
-1. Each subdirectory, or link to one, of the `plugins` directories: the global one (`~/.config/opencode/plugins`, or
+1. Each subdirectory, or link to one, of the `plugins` directories: the global one (`~/.config/ocx/plugins`, or
    `$OPENCODE_CONFIG_DIR/plugins`), then each `.opencode/plugins` from the project root (the nearest directory with
    `.git` or `.hg`) down to the working directory.
 2. The TUI parts of the server's active plugins (`GET /api/plugin` with `features.tui`). One whose package or path

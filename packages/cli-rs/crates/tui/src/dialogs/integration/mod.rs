@@ -1529,8 +1529,8 @@ mod tests {
                 integration("anthropic", "Anthropic", ""),
                 integration("google", "Google", ""),
                 integration("google-ai-plan", "Google AI Ultra plan", ""),
-                integration("opencode", "OpenCode Zen", ""),
-                integration("opencode-go", "OpenCode Go", go),
+                integration("opencode", "ocx Zen", ""),
+                integration("opencode-go", "ocx Go", go),
             ]),
             [
                 "opencode",
@@ -1550,8 +1550,8 @@ mod tests {
     fn integration_options_hide_opencode_go_until_a_go_key_is_saved() {
         assert_eq!(
             ids(vec![
-                integration("opencode", "OpenCode Zen", ""),
-                integration("opencode-go", "OpenCode Go", r#"{"type":"env","name":"OPENCODE_API_KEY"}"#),
+                integration("opencode", "ocx Zen", ""),
+                integration("opencode-go", "ocx Go", r#"{"type":"env","name":"OPENCODE_API_KEY"}"#),
             ]),
             ["opencode"]
         );

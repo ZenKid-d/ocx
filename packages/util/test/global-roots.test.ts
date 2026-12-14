@@ -16,11 +16,11 @@ describe("global roots", () => {
     }
 
     expect(run(env)).toEqual({
-      data: path.join(env.XDG_DATA_HOME, "opencode"),
-      cache: path.join(env.XDG_CACHE_HOME, "opencode"),
-      config: path.join(env.XDG_CONFIG_HOME, "opencode"),
-      state: path.join(env.XDG_STATE_HOME, "opencode"),
-      tmp: path.join(os.tmpdir(), "opencode"),
+      data: path.join(env.XDG_DATA_HOME, "ocx"),
+      cache: path.join(env.XDG_CACHE_HOME, "ocx"),
+      config: path.join(env.XDG_CONFIG_HOME, "ocx"),
+      state: path.join(env.XDG_STATE_HOME, "ocx"),
+      tmp: path.join(os.tmpdir(), "ocx"),
     })
   })
 
@@ -36,11 +36,11 @@ describe("global roots", () => {
         ...(process.platform === "win32" ? { USERPROFILE: home } : { HOME: home }),
       }),
     ).toEqual({
-      data: path.join(home, ".local", "share", "opencode"),
-      cache: path.join(home, ".cache", "opencode"),
-      config: path.join(home, ".config", "opencode"),
-      state: path.join(home, ".local", "state", "opencode"),
-      tmp: path.join(os.tmpdir(), "opencode"),
+      data: path.join(home, ".local", "share", "ocx"),
+      cache: path.join(home, ".cache", "ocx"),
+      config: path.join(home, ".config", "ocx"),
+      state: path.join(home, ".local", "state", "ocx"),
+      tmp: path.join(os.tmpdir(), "ocx"),
     })
   })
 })
@@ -50,7 +50,7 @@ function run(env: Record<string, string>) {
     cmd: [
       process.execPath,
       "-e",
-      `const { roots } = await import(${JSON.stringify(module)}); console.log(JSON.stringify(roots("opencode")))`,
+      `const { roots } = await import(${JSON.stringify(module)}); console.log(JSON.stringify(roots("ocx")))`,
     ],
     env: { ...process.env, ...env },
     stdout: "pipe",

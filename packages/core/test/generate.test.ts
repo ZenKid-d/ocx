@@ -362,7 +362,7 @@ describe("image and decision generation", () => {
       ),
     available: (types) => Effect.succeed(catalog.filter((model) => (types ?? ["chat"]).includes(model.type ?? "chat"))),
   })
-  // An OpenCode Console login keeps its server and organization as credential metadata.
+  // An ocx Console login keeps its server and organization as credential metadata.
   const mediaIntegrations = Layer.mock(Integration.Service, {
     revision: () => 0,
     connection: {
@@ -538,7 +538,7 @@ describe("image and decision generation", () => {
     }),
   )
 
-  mediaIt.effect("streams speech from OpenCode's speech API as it's made", () =>
+  mediaIt.effect("streams speech from ocx's speech API as it's made", () =>
     Effect.gen(function* () {
       requests.length = 0
       const generate = yield* Generate.Service
@@ -762,12 +762,12 @@ describe("image and decision generation", () => {
         model: ref("opencode", "grok-voice-transcribe-2.0"),
         audio: { data: Buffer.from(WAV).toString("base64"), mime: "audio/wav" },
         language: "en",
-        prompt: "OpenCode",
+        prompt: "ocx",
       })
       expect(requests[0]).toMatchObject({
         url: "https://opencode.ai/inference/openai/v1/audio/transcriptions",
         headers: { authorization: "Bearer console-token" },
-        body: { model: "grok-voice-transcribe-2.0", file: expect.anything(), language: "en", prompt: "OpenCode" },
+        body: { model: "grok-voice-transcribe-2.0", file: expect.anything(), language: "en", prompt: "ocx" },
       })
       expect(JSON.parse(JSON.stringify(result))).toStrictEqual(result)
       expect(result).toMatchObject({

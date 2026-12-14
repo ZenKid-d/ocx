@@ -10,7 +10,7 @@ use crate::parse::{self, Outcome};
 use crate::prompt::wrap::strip;
 use crate::{completions, tests::lines_diff};
 
-const PROGRAM: &str = "opencode";
+const PROGRAM: &str = "ocx";
 
 fn fixtures() -> &'static Path {
     Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/cli"))
@@ -71,10 +71,10 @@ fn help_flag_selects_the_command() {
         Outcome::Help(path) => parse::command_path(&path, PROGRAM).join(" "),
         _ => panic!("{line:?} is not help"),
     };
-    assert_eq!(help(&["session", "list", "--help"]), "opencode session list");
-    assert_eq!(help(&["-h", "update"]), "opencode upgrade");
-    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "opencode run");
-    assert_eq!(help(&["--wizard", "--help"]), "opencode");
+    assert_eq!(help(&["session", "list", "--help"]), "ocx session list");
+    assert_eq!(help(&["-h", "update"]), "ocx upgrade");
+    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "ocx run");
+    assert_eq!(help(&["--wizard", "--help"]), "ocx");
 }
 
 /// login-alias.test.ts: `login` stays out of the root's help and completions, and helps like `auth login`.
@@ -85,7 +85,7 @@ fn login_is_hidden_but_helps_like_auth_login() {
     assert!(root.contains("\n  auth "), "{root}");
     assert!(!root.contains("\n  login "), "{root}");
     let login = help(&["login"]);
-    assert!(login.contains("opencode login [flags] [<target>]"), "{login}");
+    assert!(login.contains("ocx login [flags] [<target>]"), "{login}");
     let sections = |help: &str| help[help.find("ARGUMENTS").unwrap()..].to_string();
     assert_eq!(sections(&login), sections(&help(&["auth", "login"])));
     for shell in [Shell::Bash, Shell::Zsh, Shell::Fish, Shell::Powershell] {

@@ -48,7 +48,7 @@ const makeServer = (
   )
 
 describe("AI HTTP client", () => {
-  test("sends OpenCode's User-Agent unless the request sets its own", async () => {
+  test("sends ocx's User-Agent unless the request sets its own", async () => {
     const agents: Array<string | undefined> = []
     const recording = HttpClient.make((request) =>
       Effect.sync(() => {

@@ -365,7 +365,7 @@ fn errors_notices_and_retries_follow_the_footer_rules() {
     // The free messages reset after the delay the server sent; a usage limit at the time the console's refusal names.
     let words = screen.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(words.contains("You've used today's free messages. They reset at"), "{screen}");
-    assert!(screen.contains("   Upgrade to OpenCode Go → /connect · Switch model → /models"), "{screen}");
+    assert!(screen.contains("   Upgrade to ocx Go → /connect · Switch model → /models"), "{screen}");
     // A usage limit is a bordered notice with the model-list key.
     assert!(screen.contains("  ┃ Usage limit reached"), "{screen}");
     assert!(screen.contains("  ┃ Resets "), "{screen}");
@@ -394,10 +394,10 @@ fn a_go_limit_notice_names_its_window_and_every_step_console_offers() {
         ),
     ];
     let h = open(40, session(json!({})), messages, Vec::new(), Info::default());
-    let screen = h.wait_for("OpenCode Go weekly limit reached");
+    let screen = h.wait_for("ocx Go weekly limit reached");
     // The notice's left border sits between wrapped lines, so take it out before matching across them.
     let words = screen.replace('┃', " ").split_whitespace().collect::<Vec<_>>().join(" ");
-    assert!(screen.contains("  ┃ OpenCode Go weekly limit reached"), "{screen}");
+    assert!(screen.contains("  ┃ ocx Go weekly limit reached"), "{screen}");
     assert!(words.contains("Resets "), "{screen}");
     assert!(words.contains("Switch to a free model with"), "{screen}");
     assert!(!screen.contains("An owner or admin"), "{screen}");
@@ -454,11 +454,11 @@ fn go_access_notices_follow_the_reason_and_stay_plain_without_a_step() {
     let screen = h.wait_for("Access ended without a step");
     let words = screen.replace('┃', " ").split_whitespace().collect::<Vec<_>>().join(" ");
     // Ended: what is unchanged, and the step that brings Go back.
-    assert!(screen.contains("  ┃ OpenCode Go has ended"), "{screen}");
+    assert!(screen.contains("  ┃ ocx Go has ended"), "{screen}");
     assert!(words.contains("Your sessions and settings are unchanged. Switch to a free model with"), "{screen}");
     assert!(screen.contains("Renew Go:"), "{screen}");
     // Lapsed: Go Teams' next month, and the primary step that says how it comes back.
-    assert!(screen.contains("  ┃ OpenCode Go Teams is waiting for its renewal"), "{screen}");
+    assert!(screen.contains("  ┃ ocx Go Teams is waiting for its renewal"), "{screen}");
     assert!(
         words.contains("Go Teams comes back as soon as next month is paid. Switch to a free model with"),
         "{screen}"
@@ -467,7 +467,7 @@ fn go_access_notices_follow_the_reason_and_stay_plain_without_a_step() {
     assert!(screen.contains("Update payment method:"), "{screen}");
     assert!(screen.contains("https://opencode.ai/console/wrk_1/billing"), "{screen}");
     // Paused: when it resumes on its own.
-    assert!(screen.contains("  ┃ OpenCode Go is paused until "), "{screen}");
+    assert!(screen.contains("  ┃ ocx Go is paused until "), "{screen}");
     assert!(words.contains("It resumes on its own then. Switch to a free model with"), "{screen}");
     assert!(screen.contains("Resume Go:"), "{screen}");
     // No step offered: the plain error line, since Console says only what a member could do.

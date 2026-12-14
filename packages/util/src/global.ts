@@ -9,8 +9,15 @@ import { roots } from "#global-roots"
 import { Flock } from "./flock.js"
 import { makeGlobalNode } from "./effect/app-node.js"
 
-const app = "opencode"
-const { data, cache, config, state, tmp } = roots(app)
+const app = "ocx"
+const { data, cache, state, tmp } = roots(app)
+// ocx keeps its own data, logs and state but shares the installed OpenCode's
+// global configuration (opencode.json, cli.json) while it has none of its
+// own, so existing setups keep working untouched. An existing ocx config
+// directory always wins.
+const ownConfig = roots(app).config
+const sharedConfig = roots("opencode").config
+const config = fs.existsSync(ownConfig) ? ownConfig : fs.existsSync(sharedConfig) ? sharedConfig : ownConfig
 
 const paths = {
   get home() {

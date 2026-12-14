@@ -46,7 +46,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
       // Console opens an artifact at its root index.html or index.md, so refuse any other entry before uploading.
       if (input.entry !== "index.html" && input.entry !== "index.md")
         return yield* Effect.fail(
-          new Error(`OpenCode Console opens artifacts at index.html or index.md, not ${input.entry}`),
+          new Error(`ocx Console opens artifacts at index.html or index.md, not ${input.entry}`),
         )
       const send = yield* sender(ctx, http, connection, slug)
       const files = Object.entries(input.assets).map(([path, file]) => ({
@@ -82,18 +82,18 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
           Effect.flatMap((slug) =>
             typeof slug === "string"
               ? Effect.succeed(slug)
-              : Effect.fail(new Error(`No OpenCode Console artifact for ${id}`)),
+              : Effect.fail(new Error(`No ocx Console artifact for ${id}`)),
           ),
         )
 
     editor.add({
       id: providerID,
-      name: "OpenCode Console",
+      name: "ocx Console",
       capabilities: ["static"],
       audiences: ["private"],
       defaultAudience: "private",
       prompt:
-        "Artifacts are private pages the workspace's members open and comment on inside OpenCode Console. Each needs an index.html or index.md at its root." +
+        "Artifacts are private pages the workspace's members open and comment on inside ocx Console. Each needs an index.html or index.md at its root." +
         (wakes ? " Comments wake this session." : ""),
       destination: () => ctx.integration.connection.resolve(connection).pipe(Effect.flatMap(workspaceOf)),
       create: (input) =>
@@ -162,7 +162,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
  * fingerprint of the key. Another Console server is named too.
  */
 function workspaceOf(credential: Credential.Value | undefined) {
-  if (!credential || credential.type === "external") return Effect.fail(new Error("OpenCode Console is not connected"))
+  if (!credential || credential.type === "external") return Effect.fail(new Error("ocx Console is not connected"))
   const metadata = credential.metadata
   const workspace =
     typeof metadata?.orgID === "string"
@@ -172,7 +172,7 @@ function workspaceOf(credential: Credential.Value | undefined) {
         : typeof metadata?.accountID === "string"
           ? `account-${metadata.accountID}`
           : undefined
-  if (workspace === undefined) return Effect.fail(new Error("OpenCode Console's sign-in names no workspace"))
+  if (workspace === undefined) return Effect.fail(new Error("ocx Console's sign-in names no workspace"))
   const server = ConsoleAccess.server(credential)
   return Effect.succeed(
     server === ConsoleAccess.defaultServer ? `console:${workspace}` : `console:${new URL(server).host}:${workspace}`,
@@ -204,7 +204,7 @@ const sender = Effect.fnUntraced(function* (
 ) {
   const credential = yield* ctx.integration.connection.resolve(connection)
   if (!credential || credential.type === "external")
-    return yield* Effect.fail(new Error("OpenCode Console is not connected"))
+    return yield* Effect.fail(new Error("ocx Console is not connected"))
   return (method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: Uint8Array | object) =>
     ConsoleAccess.request(http, {
       url: `${ConsoleAccess.server(credential)}${path}`,
@@ -220,12 +220,12 @@ const sender = Effect.fnUntraced(function* (
                 Effect.fail(
                   new Error(
                     problem?.owner !== undefined
-                      ? `${problem.owner} already shared an OpenCode Console artifact named ${slug}; give this one another title`
+                      ? `${problem.owner} already shared an ocx Console artifact named ${slug}; give this one another title`
                       : response.status === 404
                         ? method === "GET"
-                          ? `OpenCode Console has no artifact named ${slug}`
-                          : "Artifacts are off for this OpenCode Console workspace"
-                        : (problem?.message ?? `OpenCode Console answered ${response.status}`),
+                          ? `ocx Console has no artifact named ${slug}`
+                          : "Artifacts are off for this ocx Console workspace"
+                        : (problem?.message ?? `ocx Console answered ${response.status}`),
                   ),
                 ),
               ),

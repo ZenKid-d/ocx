@@ -1,6 +1,7 @@
 // Regenerates the files derived from the HTTP API: packages/client's `generate` runs it after the TS client.
 // api.ts formats with rustfmt; without it a local run skips the Rust files instead of failing the TS client. CI always runs it.
-const root = new URL("..", import.meta.url).pathname
+// decodeURIComponent: URL.pathname percent-encodes non-ASCII path segments (e.g. a Cyrillic home directory).
+const root = decodeURIComponent(decodeURIComponent(new URL("..", import.meta.url).pathname))
 const scripts = ["script/gen/api.ts", "script/gen/flags.ts", "script/gen/plugin-types-ts.ts", "script/gen/js-host.ts"]
 
 if (!process.env.CI && !Bun.which("rustfmt", { cwd: root })) {

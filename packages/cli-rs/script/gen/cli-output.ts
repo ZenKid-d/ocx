@@ -146,7 +146,7 @@ const expectClean = (record: Awaited<ReturnType<typeof run>>) => {
 // page `opencode.txt`.
 await pool(paths, 6, async (prefix) => {
   const stdout = expectClean(await run([...prefix, "--help"]))
-  await Bun.write(path.join(out, "help", `${prefix.length ? prefix.join(".") : "opencode"}.txt`), stdout)
+  await Bun.write(path.join(out, "help", `${prefix.length ? prefix.join(".") : "ocx"}.txt`), stdout)
 })
 const failures = [
   ...(await pool(errors, 6, (args) => run(args))),

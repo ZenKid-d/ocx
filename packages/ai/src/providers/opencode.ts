@@ -42,7 +42,7 @@ const xai = { baseURL: "https://opencode.ai/inference/xai/v1" }
  */
 export const opencode = Provider.make({
   id: "opencode",
-  name: "OpenCode",
+  name: "ocx",
   baseURL: "https://opencode.ai/inference/openai/v1",
   auth: Provider.apiKey(env),
   catalog,

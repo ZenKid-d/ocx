@@ -265,7 +265,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>) -> View {
         return message(
             cx,
             "Usage",
-            "Sign in to OpenCode Console with /connect to see your workspace's usage limits.",
+            "Sign in to ocx Console with /connect to see your workspace's usage limits.",
             true,
         );
     };
@@ -335,7 +335,7 @@ fn options(local: &Local, rows: &[Row], active: &Option<String>, error: Color) -
         [("5-hour", go.rolling), ("Weekly", go.weekly), ("Monthly", go.monthly)]
             .map(|(title, meter)| {
                 let mut option = SelectOption::new(title, format!("go:{title}"))
-                    .category("OpenCode Go")
+                    .category("ocx Go")
                     .description(format!("resets {}", format_reset(meter.resets_at)))
                     .footer(format!("{}% used", (meter.percent + 0.5).floor()));
                 option.footer_color = meter.limited.then_some(error);
