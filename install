@@ -42,9 +42,13 @@ if command -v curl >/dev/null 2>&1; then
 else
   wget -qO "$TMP/$ASSET" "$URL"
 fi
+tar -xzf "$TMP/$ASSET" -C "$TMP"
+# The release archive keeps the built layout: bin/ocx beside package.json.
+BINARY="$TMP/bin/ocx"
+[ -f "$BINARY" ] || BINARY="$TMP/ocx"
 mkdir -p "$INSTALL_DIR"
-tar -xzf "$TMP/$ASSET" -C "$INSTALL_DIR"
-chmod +x "$INSTALL_DIR/ocx"
+chmod +x "$BINARY"
+mv -f "$BINARY" "$INSTALL_DIR/ocx"
 
 echo "ocx installed to $INSTALL_DIR/ocx"
 if ! echo ":$PATH:" | grep -q ":$INSTALL_DIR:"; then
