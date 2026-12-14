@@ -166,11 +166,14 @@ describe("Agent", () => {
       expect(agents.map((item) => String(item.id)).sort()).toEqual([
         "build",
         "compaction",
+        "docs-writer",
         "explore",
         "general",
         "planner",
         "reviewer",
+        "security-auditor",
         "summary",
+        "test-writer",
         "title",
       ])
       expect((yield* agent.get(Agent.defaultID))?.system).toBeUndefined()

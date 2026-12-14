@@ -4,6 +4,9 @@ import { define } from "@opencode/plugin/effect/plugin"
 import { Effect, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Flag } from "../flag.js"
+import PROMPT_DOCS_WRITER from "./agent/prompts/docs-writer.txt"
+import PROMPT_SECURITY_AUDITOR from "./agent/prompts/security-auditor.txt"
+import PROMPT_TEST_WRITER from "./agent/prompts/test-writer.txt"
 
 const PROMPT_EXPLORE = `You are a file search specialist. You excel at thoroughly navigating and exploring codebases.
 
@@ -162,6 +165,30 @@ export const Plugin = define({
           "Read-only code review agent: inspects a diff or repository state and reports findings with file:line references without changing files."
         item.mode = "primary"
         readOnly(item, PROMPT_REVIEWER)
+      })
+
+      editor.update(Agent.ID.make("docs-writer"), (item) => {
+        item.name = Agent.Name.make("Docs Writer")
+        item.description =
+          "Documentation agent: reads the code and updates README, docs/ and other documentation to match the implementation."
+        item.mode = "primary"
+        item.system = PROMPT_DOCS_WRITER
+      })
+
+      editor.update(Agent.ID.make("test-writer"), (item) => {
+        item.name = Agent.Name.make("Test Writer")
+        item.description =
+          "Test agent: adds and fixes tests against the real implementation, following the package's test conventions."
+        item.mode = "primary"
+        item.system = PROMPT_TEST_WRITER
+      })
+
+      editor.update(Agent.ID.make("security-auditor"), (item) => {
+        item.name = Agent.Name.make("Security Auditor")
+        item.description =
+          "Read-only security auditor: reviews code for secrets, injection, authorization, network and supply-chain issues, and reports findings with file:line references."
+        item.mode = "primary"
+        readOnly(item, PROMPT_SECURITY_AUDITOR)
       })
 
       editor.update(Agent.ID.make("compaction"), (item) => {

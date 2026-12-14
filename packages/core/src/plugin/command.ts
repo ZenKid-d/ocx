@@ -8,6 +8,9 @@ import { Location } from "../location.js"
 import { Mcp } from "../mcp/index.js"
 import PROMPT_INITIALIZE from "./command/initialize.txt"
 import PROMPT_REVIEW from "./command/review.txt"
+import PROMPT_COMMIT from "./command/commit.txt"
+import PROMPT_DOCS from "./command/docs.txt"
+import PROMPT_PR from "./command/pr.txt"
 
 export const Plugin = define({
   id: "opencode.command",
@@ -30,6 +33,9 @@ export const Plugin = define({
       for (const [name, description, template] of [
         ["init", "guided AGENTS.md setup", PROMPT_INITIALIZE],
         ["review", "review changes [commit|branch|pr], defaults to uncommitted", PROMPT_REVIEW],
+        ["commit", "group the current work into logical git commits", PROMPT_COMMIT],
+        ["pr", "open a pull request for the current branch", PROMPT_PR],
+        ["docs", "update the docs affected by the current change", PROMPT_DOCS],
       ] as const) {
         editor.add({
           name,

@@ -1,0 +1,9 @@
+Open a pull request for the current branch.
+
+Steps:
+1. Inspect the branch: `git status`, `git log --oneline` against the base branch, and `git diff` against it. Determine the base branch (usually the repository default branch).
+2. If there is uncommitted work, stop and ask the user whether to commit it first.
+3. Push the branch with `git push -u origin <branch>` when it has no upstream yet.
+4. Create the pull request with `gh pr create`, filling the repository's pull request template when one exists under `.github/`. Keep the title conventional (`type(scope): summary`) and the description brief: what changed, why, and how it was verified.
+5. Do not force-push shared branches, do not target the wrong base, and never include secrets in the description.
+6. Report the pull request URL to the user.

@@ -1,0 +1,9 @@
+Update the documentation for the current change.
+
+Steps:
+1. Inspect the working tree and recent commits to understand what changed in behavior, flags, config fields, or files.
+2. Find the documentation this affects: README files, docs/, CLI help text, and skill or agent descriptions when they mention the changed behavior.
+3. Update only the affected sections, keeping the existing structure and voice. Verify exact command, flag, and file names in the source.
+4. Keep the fork's disclaimer and upstream attribution intact.
+5. If a claim cannot be verified in the code, say so instead of documenting a guess.
+6. Report which files you changed and which statements you corrected.

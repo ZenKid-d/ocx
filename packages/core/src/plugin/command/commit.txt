@@ -1,0 +1,11 @@
+Create one or more git commits for the current work.
+
+Steps:
+1. Run `git status` and `git diff` (and `git diff --staged`) to see everything that would be committed.
+2. Group changes into logical commits; never mix unrelated changes in one commit.
+3. For each commit, write a conventional message: `type(scope): summary`, where type is feat, fix, docs, chore, refactor, or test. Explain why in the body when the reason is not obvious.
+4. Stage the specific paths for each commit, then commit.
+5. Do not push, do not amend commits that were already pushed, and do not commit secrets, large binaries, or unrelated user changes.
+6. Finish with `git log --oneline -n` for the new commits and tell the user what was committed.
+
+User-provided guidance, if any, follows the command arguments: honor it when it does not conflict with the steps above.
