@@ -30,6 +30,8 @@ curl -fsSL https://raw.githubusercontent.com/ZenKid-d/ocx/dev/install | bash
 
 Либо скачайте бинарник со страницы [Releases](https://github.com/ZenKid-d/ocx/releases).
 
+В Arch Linux можно собрать пакет из `packaging/aur` (`makepkg -si`); см. [docs/AUR.md](./docs/AUR.md).
+
 ## Встроенные агенты
 
 | Агент | Режим | Может менять файлы | Назначение |

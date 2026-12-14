@@ -73,6 +73,9 @@ curl -fsSL https://raw.githubusercontent.com/ZenKid-d/ocx/dev/install | bash
 
 Or download a binary from the [Releases](https://github.com/ZenKid-d/ocx/releases) page.
 
+Arch Linux users can build the packaged binary from `packaging/aur`
+(`makepkg -si`); see [docs/AUR.md](./docs/AUR.md).
+
 ## Development
 
 Requires [Bun](https://bun.sh) (see `packageManager` in `package.json`).
