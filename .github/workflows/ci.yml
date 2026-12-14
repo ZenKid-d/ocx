@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint & typecheck
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      # Canonical full lint and type-check verification (oxlint, ast-grep, bun check).
+      - name: Check
+        run: bun run check
+
+  unit:
+    name: unit tests
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      # Tests run from package directories; the repository root guards against `bun test`.
+      - name: Run unit tests
+        run: |
+          status=0
+          for pkg in util client core server ai sdk codemode cli tui; do
+            if jq -e '.scripts.test' "packages/$pkg/package.json" > /dev/null 2>&1; then
+              echo "::group::packages/$pkg"
+              (cd "packages/$pkg" && bun run test) || status=1
+              echo "::endgroup::"
+            fi
+          done
+          exit $status
