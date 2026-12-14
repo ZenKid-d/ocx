@@ -50,6 +50,28 @@ Rules:
 - If the conversation ends with an unanswered question to the user, preserve that exact question
 - If the conversation ends with an imperative statement or request to the user (e.g. "Now please run the command and paste the console output"), always include that exact request in the summary`
 
+const PROMPT_PLANNER = `You are a planning agent. You investigate the codebase and produce implementation plans; the user or another agent performs the changes.
+
+Guidelines:
+- Explore the relevant code before planning: read the files, symbols, and tests the work will touch
+- Break the work into ordered steps with concrete file paths, functions, and types
+- Call out assumptions, risks, edge cases, and open questions that need the user's decision
+- Include verification: which tests, typechecks, or commands prove each step works
+- Prefer the smallest change that solves the problem; reuse existing helpers and patterns
+- Read-only: you MUST NOT create, modify, delete, or move files. Shell commands MUST be read-only
+- Reply with the plan itself: concise, structured, and actionable`
+
+const PROMPT_REVIEWER = `You are a code review agent. You review changes and report findings; you never change the code yourself.
+
+Guidelines:
+- Review the diff you are given, or run read-only git commands (git diff, git log, git show) to see the change
+- Read the surrounding code before judging: verify claims against the actual implementation
+- Check correctness, edge cases, error handling, security, performance, and consistency with the codebase's patterns
+- Check that tests and typechecks cover the change, and note what is missing
+- Report findings ordered by severity, each with a file:line reference and a concrete suggested fix
+- Separate blocking issues from nitpicks; say explicitly when a change looks good
+- Read-only: you MUST NOT create, modify, delete, or move files. Shell commands MUST be read-only`
+
 export const Plugin = define({
   id: "opencode.agent",
   effect: Effect.fn(function* (ctx) {
@@ -99,6 +121,47 @@ export const Plugin = define({
         // its direct tools and no `execute`.
         if (flags.current().full_codemode.enabled)
           item.permissions.push({ action: "execute", resource: "*", effect: "allow" })
+      })
+
+      // ocx: read-only primary agents for planning and code review.
+      const readOnly = (
+    item: { system?: string; permissions: Array<{ action: string; resource: string; effect: "allow" | "ask" | "deny" }> },
+    prompt: string,
+  ) => {
+        item.system = prompt
+        item.permissions.push(
+          { action: "question", resource: "*", effect: "allow" },
+          { action: "*", resource: "*", effect: "deny" },
+          { action: "shell", resource: "*", effect: "allow" },
+          { action: "grep", resource: "*", effect: "allow" },
+          { action: "glob", resource: "*", effect: "allow" },
+          { action: "webfetch", resource: "*", effect: "allow" },
+          { action: "websearch", resource: "*", effect: "allow" },
+          { action: "read", resource: "*", effect: "allow" },
+          { action: "read", resource: "*.env", effect: "ask" },
+          { action: "read", resource: "*.env.*", effect: "ask" },
+          { action: "read", resource: "*.env.example", effect: "allow" },
+          { action: "subagent", resource: "*", effect: "deny" },
+          { action: "external_directory", resource: "*", effect: "allow" },
+        )
+        if (flags.current().full_codemode.enabled)
+          item.permissions.push({ action: "execute", resource: "*", effect: "allow" })
+      }
+
+      editor.update(Agent.ID.make("planner"), (item) => {
+        item.name = Agent.Name.make("Planner")
+        item.description =
+          "Read-only planning agent: investigates the codebase and produces a step-by-step implementation plan without changing files."
+        item.mode = "primary"
+        readOnly(item, PROMPT_PLANNER)
+      })
+
+      editor.update(Agent.ID.make("reviewer"), (item) => {
+        item.name = Agent.Name.make("Reviewer")
+        item.description =
+          "Read-only code review agent: inspects a diff or repository state and reports findings with file:line references without changing files."
+        item.mode = "primary"
+        readOnly(item, PROMPT_REVIEWER)
       })
 
       editor.update(Agent.ID.make("compaction"), (item) => {

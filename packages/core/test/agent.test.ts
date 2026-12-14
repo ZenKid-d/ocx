@@ -168,6 +168,8 @@ describe("Agent", () => {
         "compaction",
         "explore",
         "general",
+        "planner",
+        "reviewer",
         "summary",
         "title",
       ])
