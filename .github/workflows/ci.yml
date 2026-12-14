@@ -40,6 +40,16 @@ jobs:
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
 
+      # The search tests use ripgrep from PATH (or try to download it, which the
+      # test harness forbids). Install the pinned release the code expects.
+      - name: Install ripgrep
+        run: |
+          curl -fsSL -o /tmp/rg.tar.gz https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz
+          echo "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0  /tmp/rg.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/rg.tar.gz -C /tmp
+          sudo install -m 755 /tmp/ripgrep-16.0.0-x86_64-unknown-linux-musl/rg /usr/local/bin/rg
+          rg --version | head -1
+
       # Tests run from package directories; the repository root guards against `bun test`.
       - name: Run unit tests
         run: |
