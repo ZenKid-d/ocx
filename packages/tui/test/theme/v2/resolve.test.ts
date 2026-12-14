@@ -336,7 +336,7 @@ test("resolves an opaque text selection in every built-in theme, readable in the
     return themeModes(document).flatMap((mode) => {
       const theme = resolveThemeDocument(document, mode)
       const ratio = contrast(theme.text.selection, theme.background.selection)
-      const readable = !["opencode", "system"].includes(name) || ratio >= 4.5
+      const readable = !["ocx", "opencode", "system"].includes(name) || ratio >= 4.5
       return theme.background.selection.a === 1 && readable ? [] : [`${name} ${mode}: ${ratio.toFixed(2)}`]
     })
   })
