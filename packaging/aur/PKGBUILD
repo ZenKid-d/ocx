@@ -1,0 +1,20 @@
+# Maintainer: ZenKid-d <ZenKid-d@users.noreply.github.com>
+pkgname=ocx-bin
+_pkgver=2.5.1-ocx.1
+pkgver=2.5.1_ocx.1
+pkgrel=1
+pkgdesc="ocx — fork of OpenCode, the open source AI coding agent"
+arch=('x86_64' 'aarch64')
+url="https://github.com/ZenKid-d/ocx"
+license=('MIT')
+provides=('ocx')
+conflicts=('ocx')
+options=('!strip')
+source_x86_64=("${url}/releases/download/v${_pkgver}/ocx-linux-x64.tar.gz")
+source_aarch64=("${url}/releases/download/v${_pkgver}/ocx-linux-arm64.tar.gz")
+sha256sums_x86_64=('ed447f4c7a147b452f83ff420b36c470df664930f9bbef2903f6ecb7388bcf06')
+sha256sums_aarch64=('de1abb0ecf9bef41f48c81c747ef2ce17c62c8bfe4cf1bba4e8b70936bf6bc69')
+
+package() {
+  install -Dm755 bin/ocx "$pkgdir/usr/bin/ocx"
+}

@@ -1,0 +1,17 @@
+pkgbase = ocx-bin
+	pkgdesc = ocx — fork of OpenCode, the open source AI coding agent
+	pkgver = 2.5.1_ocx.1
+	pkgrel = 1
+	url = https://github.com/ZenKid-d/ocx
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = ocx
+	conflicts = ocx
+	options = !strip
+	source_x86_64 = https://github.com/ZenKid-d/ocx/releases/download/v2.5.1-ocx.1/ocx-linux-x64.tar.gz
+	sha256sums_x86_64 = ed447f4c7a147b452f83ff420b36c470df664930f9bbef2903f6ecb7388bcf06
+	source_aarch64 = https://github.com/ZenKid-d/ocx/releases/download/v2.5.1-ocx.1/ocx-linux-arm64.tar.gz
+	sha256sums_aarch64 = de1abb0ecf9bef41f48c81c747ef2ce17c62c8bfe4cf1bba4e8b70936bf6bc69
+
+pkgname = ocx-bin
